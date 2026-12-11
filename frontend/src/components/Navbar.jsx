@@ -1,70 +1,34 @@
 /*
-  Navbar signifie Navigation Bar (barre de navigation).
-  Ce composant représente le menu supérieur de NEXORA.
+  On importe Navbar depuis le dossier components.
+  Ce composant affiche la barre de navigation.
 */
+import Navbar from "./components/Navbar";
 
-// On crée un composant React appelé Navbar.
-function Navbar() {
-  // return permet de retourner les éléments à afficher.
+/*
+  On importe Hero depuis le même dossier.
+  Ce composant affiche la section principale.
+*/
+import Hero from "./components/Hero";
+
+// Composant principal de l'application.
+function App() {
+  // return organise les composants de notre page.
   return (
-    // header représente l'en-tête de notre page.
-    // bg-white : fond blanc.
-    // border-b : ajoute une bordure en bas.
-    // border-gray-100 : couleur très claire de la bordure.
-    <header className="bg-white border-b border-gray-100">
-      {/* nav regroupe les éléments de navigation. */}
-      <nav className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-        {/* LOGO : nom et symbole de NEXORA */}
-        <div className="flex items-center gap-2">
-          {/* Bloc vert contenant la lettre N */}
-          <div className="w-10 h-10 bg-green-800 rounded-xl flex items-center justify-center">
-            {/* text-white : texte blanc.
-                text-xl : taille du texte.
-                font-bold : texte en gras. */}
-            <span className="text-white text-xl font-bold">N</span>
-          </div>
+    // Conteneur général de l'application.
+    <div className="min-h-screen bg-[#F5F8F5] text-gray-800">
+      {/* Affiche la barre de navigation. */}
+      <Navbar />
 
-          {/* Nom de la plateforme */}
-          <span className="text-2xl font-bold text-green-900">NEXORA</span>
-        </div>
+      {/* Affiche la section principale. */}
+      <Hero />
 
-        {/* MENU : liens de navigation */}
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-          {/* href="#" est provisoire : le lien ne navigue pas encore. */}
-          <a href="#" className="hover:text-green-700">
-            Accueil
-          </a>
-
-          <a href="#" className="hover:text-green-700">
-            Nos services
-          </a>
-
-          <a href="#" className="hover:text-green-700">
-            Opportunités
-          </a>
-
-          <a href="#" className="hover:text-green-700">
-            À propos
-          </a>
-        </div>
-
-        {/* ACTIONS : boutons de connexion et d'inscription */}
-        <div className="flex items-center gap-3">
-          {/* hidden sm:block : bouton masqué sur les petits écrans,
-              visible à partir du breakpoint sm. */}
-          <button className="hidden sm:block text-green-900 font-semibold">
-            Connexion
-          </button>
-
-          {/* Bouton d'inscription */}
-          <button className="bg-green-800 hover:bg-green-900 text-white px-5 py-3 rounded-xl font-semibold">
-            Créer un compte
-          </button>
-        </div>
-      </nav>
-    </header>
+      {/* Pied de page de NEXORA. */}
+      <footer className="border-t border-gray-200 py-6 text-center text-gray-500 text-sm">
+        © 2026 NEXORA — Entreprendre. Préparer. Développer.
+      </footer>
+    </div>
   );
 }
 
-// export default permet d'importer Navbar dans un autre fichier.
-export default Navbar;
+// Rend App disponible pour main.jsx.
+export default App;
