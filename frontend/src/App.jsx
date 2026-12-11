@@ -1,54 +1,39 @@
+/*
+  IMPORTATION DU COMPOSANT NAVBAR
+
+  ./components/Navbar signifie que nous allons chercher
+  le fichier Navbar.jsx dans le dossier components.
+*/
+import Navbar from "./components/Navbar";
+
+/*
+  App est le composant principal de notre application.
+  C'est lui qui organise les différentes parties de la page.
+*/
 function App() {
+  // return définit ce que notre composant affiche à l'écran.
   return (
+    // Conteneur principal de toute notre page.
+    // min-h-screen : hauteur minimale égale à celle de l'écran.
+    // bg-[#F5F8F5] : couleur de fond personnalisée.
+    // text-gray-800 : couleur du texte par défaut.
     <div className="min-h-screen bg-[#F5F8F5] text-gray-800">
-      {/* Barre de navigation */}
-      <header className="bg-white border-b border-gray-100">
-        <nav className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-          {/* Logo */}
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-green-800 rounded-xl flex items-center justify-center">
-              <span className="text-white text-xl font-bold">N</span>
-            </div>
-            <span className="text-2xl font-bold text-green-900">NEXORA</span>
-          </div>
+      {/* AFFICHAGE DE LA BARRE DE NAVIGATION */}
+      {/* Navbar est le composant que nous avons importé. */}
+      <Navbar />
 
-          {/* Liens */}
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-            <a href="#" className="hover:text-green-700">
-              Accueil
-            </a>
-            <a href="#" className="hover:text-green-700">
-              Nos services
-            </a>
-            <a href="#" className="hover:text-green-700">
-              Opportunités
-            </a>
-            <a href="#" className="hover:text-green-700">
-              À propos
-            </a>
-          </div>
-
-          {/* Boutons */}
-          <div className="flex items-center gap-3">
-            <button className="hidden sm:block text-green-900 font-semibold">
-              Connexion
-            </button>
-            <button className="bg-green-800 hover:bg-green-900 text-white px-5 py-3 rounded-xl font-semibold">
-              Créer un compte
-            </button>
-          </div>
-        </nav>
-      </header>
-
-      {/* Section principale */}
+      {/* SECTION PRINCIPALE DE LA PAGE */}
       <main className="max-w-7xl mx-auto px-6 py-20">
+        {/* Organisation en deux colonnes sur écran moyen ou grand. */}
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Texte principal */}
+          {/* COLONNE GAUCHE : présentation de NEXORA */}
           <section>
+            {/* Petit texte introductif */}
             <span className="inline-block bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-semibold mb-6">
               Votre avenir commence aujourd'hui
             </span>
 
+            {/* Titre principal de la page */}
             <h1 className="text-4xl md:text-6xl font-bold text-green-950 leading-tight mb-6">
               Préparez votre avenir.
               <span className="text-green-700">
@@ -57,12 +42,14 @@ function App() {
               </span>
             </h1>
 
+            {/* Description de la plateforme */}
             <p className="text-gray-600 text-lg leading-relaxed mb-8">
               NEXORA accompagne les fonctionnaires actifs et retraités dans la
               préparation de leur retraite, la création d'entreprises et le
               développement de leurs projets.
             </p>
 
+            {/* Boutons d'action */}
             <div className="flex flex-wrap gap-4">
               <button className="bg-green-800 hover:bg-green-900 text-white px-7 py-4 rounded-xl font-semibold">
                 Découvrir NEXORA
@@ -74,7 +61,7 @@ function App() {
             </div>
           </section>
 
-          {/* Bloc visuel temporaire */}
+          {/* COLONNE DROITE : présentation des avantages */}
           <section className="bg-green-900 rounded-3xl p-10 text-white min-h-[350px] flex flex-col justify-center">
             <div className="text-5xl mb-6">🌱</div>
 
@@ -87,6 +74,7 @@ function App() {
               opportunités entrepreneuriales durables.
             </p>
 
+            {/* Deux avantages de la plateforme */}
             <div className="mt-8 grid grid-cols-2 gap-4">
               <div className="bg-white/10 rounded-xl p-4">
                 <p className="text-2xl font-bold">IA</p>
@@ -102,7 +90,7 @@ function App() {
         </div>
       </main>
 
-      {/* Pied de page */}
+      {/* PIED DE PAGE */}
       <footer className="border-t border-gray-200 py-6 text-center text-gray-500 text-sm">
         © 2026 NEXORA — Entreprendre. Préparer. Développer.
       </footer>
@@ -110,4 +98,5 @@ function App() {
   );
 }
 
+// Rend le composant App disponible pour main.jsx.
 export default App;
