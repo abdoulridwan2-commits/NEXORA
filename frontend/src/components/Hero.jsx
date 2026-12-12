@@ -3,7 +3,7 @@
   Elle présente la plateforme et ses avantages.
 */
 
-// Importation des icônes professionnelles.
+// Importation des icônes professionnelles depuis Lucide React.
 import { ArrowRight, BrainCircuit, Users } from "lucide-react";
 
 // Déclaration du composant Hero.
@@ -33,7 +33,7 @@ function Hero() {
             développement de leurs projets.
           </p>
 
-          {/* Boutons d'action avec un effet lumineux discret. */}
+          {/* Boutons d'action. */}
           <div className="flex flex-wrap gap-4">
             {/* Bouton principal. */}
             <button className="group bg-green-800 hover:bg-green-700 text-white px-7 py-4 rounded-xl font-semibold shadow-lg shadow-green-800/20 hover:shadow-green-700/40 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3">
@@ -55,14 +55,15 @@ function Hero() {
         {/* COLONNE DROITE : photographie et avantages de NEXORA. */}
         <section className="relative min-h-[430px] md:min-h-[500px] rounded-3xl overflow-hidden shadow-xl shadow-green-950/15">
           {/* Photographie placée dans le dossier public/images. */}
-          // Affiche la photographie choisie dans la deuxième maquette.
           <img
             src="/images/nexora-hero-photo-second-image.png"
             alt="Professionnel expérimenté dans son bureau"
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
+
           {/* Dégradé vert pour rendre le texte lisible sur la photo. */}
           <div className="absolute inset-0 bg-gradient-to-t from-green-950 via-green-950/70 to-transparent"></div>
+
           {/* Contenu affiché au-dessus de la photographie. */}
           <div className="relative z-10 min-h-[430px] md:min-h-[500px] p-7 md:p-10 flex flex-col justify-end text-white">
             {/* Titre de la carte. */}

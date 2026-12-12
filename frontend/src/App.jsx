@@ -1,44 +1,44 @@
-/*
-  IMPORTATION DES COMPOSANTS
-
-  Chaque composant représente une partie de notre page NEXORA.
-*/
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
 import Opportunities from "./components/Opportunities";
+import HowItWorks from "./components/HowItWorks";
 import Approach from "./components/Approach";
 
-/*
-  App est le composant principal.
-  Il assemble toutes les sections de notre page d'accueil.
-*/
 function App() {
   return (
-    // Conteneur principal de toute notre application.
-    <div className="min-h-screen bg-[#F5F8F5] text-gray-800">
-      {/* Affiche la barre de navigation. */}
+    <>
+      {/* Barre de navigation principale */}
       <Navbar />
 
-      {/* Affiche la section de présentation principale. */}
+      {/* Section d'accueil : présentation de NEXORA */}
       <Hero />
 
-      {/* Affiche les services proposés par NEXORA. */}
+      {/* Présentation des services de la plateforme */}
       <Services />
 
-      {/* Affiche les secteurs d'opportunités entrepreneuriales. */}
+      {/* Présentation des opportunités entrepreneuriales */}
       <Opportunities />
 
-      {/* Présente l'approche de NEXORA : IA et expertise humaine. */}
+      {/* Présentation des quatre étapes du fonctionnement de NEXORA */}
+      <HowItWorks />
+
+      {/* Présentation de l'accompagnement par l'IA et les experts humains */}
       <Approach />
 
-      {/* Pied de page de notre plateforme. */}
-      <footer className="border-t border-gray-200 py-6 text-center text-gray-500 text-sm">
-        © 2026 NEXORA — Entreprendre. Préparer. Développer.
+      {/* Pied de page de la plateforme */}
+      <footer className="bg-green-950 px-6 py-8 text-center text-white">
+        <p className="text-sm">
+          © {new Date().getFullYear()} NEXORA. Tous droits réservés.
+        </p>
+
+        <p className="mt-2 text-sm text-green-200">
+          Votre avenir commence aujourd'hui.
+        </p>
       </footer>
-    </div>
+    </>
   );
 }
 
-// Rend App disponible pour main.jsx.
+// Exportation du composant principal de l'application.
 export default App;
