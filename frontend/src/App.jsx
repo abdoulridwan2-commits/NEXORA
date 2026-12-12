@@ -6,6 +6,7 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
+import Opportunities from "./components/Opportunities";
 import Approach from "./components/Approach";
 
 /*
@@ -22,8 +23,11 @@ function App() {
       {/* Affiche la section de présentation principale. */}
       <Hero />
 
-      {/* Affiche les trois services proposés par NEXORA. */}
+      {/* Affiche les services proposés par NEXORA. */}
       <Services />
+
+      {/* Affiche les secteurs d'opportunités entrepreneuriales. */}
+      <Opportunities />
 
       {/* Présente l'approche de NEXORA : IA et expertise humaine. */}
       <Approach />
