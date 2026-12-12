@@ -1,47 +1,43 @@
 /*
   APPROACH signifie approche.
-  Ce composant explique comment NEXORA accompagne ses utilisateurs.
+  Ce composant présente les trois piliers de l'accompagnement NEXORA.
 */
 
 // Déclaration du composant React Approach.
 function Approach() {
-  // return contient les éléments qui seront affichés à l'écran.
   return (
-    /*
-      section crée une nouvelle partie de la page.
-      id="approach" permettra de créer un lien vers cette section.
-      bg-[#F5F8F5] donne un fond vert très clair.
-      py-20 ajoute de l'espace en haut et en bas.
-    */
+    // Section qui présente l'approche de NEXORA.
     <section id="approach" className="bg-[#F5F8F5] py-20">
-      {/* Conteneur qui centre le contenu et limite sa largeur. */}
+      {/* Conteneur principal qui centre le contenu. */}
       <div className="max-w-7xl mx-auto px-6">
-        {/* Présentation du titre de la section. */}
+        {/* En-tête de la section. */}
         <div className="text-center max-w-2xl mx-auto mb-14">
           {/* Petit texte introductif. */}
           <span className="text-green-700 font-semibold text-sm uppercase tracking-wider">
             Notre approche
           </span>
 
-          {/* Titre principal. */}
+          {/* Titre principal de la section. */}
           <h2 className="text-3xl md:text-4xl font-bold text-green-950 mt-4 mb-5">
             Un accompagnement qui va plus loin
           </h2>
 
-          {/* Description générale. */}
+          {/* Présentation générale de notre méthode. */}
           <p className="text-gray-600 leading-relaxed">
             Nous combinons la technologie et l'expertise humaine pour vous aider
             à transformer vos ambitions en projets concrets.
           </p>
         </div>
 
-        {/* Grille qui contient les trois piliers de NEXORA. */}
+        {/* Grille des trois piliers de NEXORA. */}
         <div className="grid md:grid-cols-3 gap-7">
           {/* PREMIER PILIER : INTELLIGENCE ARTIFICIELLE. */}
-          <article className="bg-white rounded-2xl p-8 border border-gray-100">
-            {/* Icône illustrative. */}
-            <div className="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-3xl mb-6">
-              🤖
+          <article className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+            {/* Icône du premier pilier. */}
+            <div className="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-2xl mb-6">
+              <span role="img" aria-label="Intelligence artificielle">
+                🤖
+              </span>
             </div>
 
             {/* Titre du premier pilier. */}
@@ -49,7 +45,7 @@ function Approach() {
               Intelligence artificielle
             </h3>
 
-            {/* Explication du rôle de l'IA. */}
+            {/* Description du premier pilier. */}
             <p className="text-gray-600 leading-relaxed">
               Obtenez des orientations, explorez des idées d'entreprises et
               bénéficiez d'une assistance intelligente pour vos projets.
@@ -57,10 +53,12 @@ function Approach() {
           </article>
 
           {/* DEUXIÈME PILIER : EXPERTISE HUMAINE. */}
-          <article className="bg-white rounded-2xl p-8 border border-gray-100">
-            {/* Icône illustrative. */}
-            <div className="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-3xl mb-6">
-              👥
+          <article className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+            {/* Icône du deuxième pilier. */}
+            <div className="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-2xl mb-6">
+              <span role="img" aria-label="Expertise humaine">
+                👥
+              </span>
             </div>
 
             {/* Titre du deuxième pilier. */}
@@ -68,7 +66,7 @@ function Approach() {
               Expertise humaine
             </h3>
 
-            {/* Explication de l'accompagnement humain. */}
+            {/* Description du deuxième pilier. */}
             <p className="text-gray-600 leading-relaxed">
               Échangez avec des professionnels et des mentors pour bénéficier de
               conseils adaptés à votre situation.
@@ -76,10 +74,12 @@ function Approach() {
           </article>
 
           {/* TROISIÈME PILIER : ACCOMPAGNEMENT PERSONNALISÉ. */}
-          <article className="bg-white rounded-2xl p-8 border border-gray-100">
-            {/* Icône illustrative. */}
-            <div className="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-3xl mb-6">
-              🎯
+          <article className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+            {/* Icône du troisième pilier. */}
+            <div className="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-2xl mb-6">
+              <span role="img" aria-label="Objectifs">
+                🎯
+              </span>
             </div>
 
             {/* Titre du troisième pilier. */}
@@ -87,7 +87,7 @@ function Approach() {
               Accompagnement personnalisé
             </h3>
 
-            {/* Explication de la personnalisation. */}
+            {/* Description du troisième pilier. */}
             <p className="text-gray-600 leading-relaxed">
               Avancez selon vos objectifs, votre expérience, vos moyens et les
               réalités de votre environnement.
@@ -99,5 +99,5 @@ function Approach() {
   );
 }
 
-// Rend Approach disponible pour les autres fichiers React.
-export default Approac;
+// Exporte le composant pour pouvoir l'utiliser dans App.jsx.
+export default Approach;
