@@ -10,7 +10,7 @@ import { ArrowRight, BrainCircuit, Users } from "lucide-react";
 function Hero() {
   return (
     // Conteneur principal de la section Hero.
-    <main className="max-w-7xl mx-auto px-6 py-16 md:py-20">
+    <main id="accueil" className="max-w-7xl mx-auto px-6 py-16 md:py-20">
       {/* Organisation du contenu en deux colonnes. */}
       <div className="grid md:grid-cols-2 gap-12 items-center">
         {/* COLONNE GAUCHE : présentation de NEXORA. */}
