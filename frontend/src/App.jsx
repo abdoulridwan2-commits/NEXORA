@@ -1,26 +1,30 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-// Importation des différentes pages de NEXORA.
+// Importation des pages principales de NEXORA.
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import Profile from "./pages/Profile";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Page d'accueil */}
+        {/* Page d'accueil de NEXORA */}
         <Route path="/" element={<Home />} />
 
-        {/* Page de connexion */}
+        {/* Page de connexion des utilisateurs */}
         <Route path="/login" element={<Login />} />
 
-        {/* Page d'inscription */}
+        {/* Page de création de compte */}
         <Route path="/register" element={<Register />} />
 
-        {/* Tableau de bord utilisateur */}
+        {/* Tableau de bord de l'utilisateur */}
         <Route path="/dashboard" element={<Dashboard />} />
+
+        {/* Page de consultation et modification du profil */}
+        <Route path="/profile" element={<Profile />} />
       </Routes>
     </BrowserRouter>
   );
