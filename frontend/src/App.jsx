@@ -1,13 +1,13 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-// Importation des pages de NEXORA.
+// Importation des différentes pages de NEXORA.
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
 
 function App() {
   return (
-    // BrowserRouter permet de naviguer entre les pages sans recharger le site.
     <BrowserRouter>
       <Routes>
         {/* Page d'accueil */}
@@ -18,10 +18,12 @@ function App() {
 
         {/* Page d'inscription */}
         <Route path="/register" element={<Register />} />
+
+        {/* Tableau de bord utilisateur */}
+        <Route path="/dashboard" element={<Dashboard />} />
       </Routes>
     </BrowserRouter>
   );
 }
 
-// Exportation du composant principal.
 export default App;
