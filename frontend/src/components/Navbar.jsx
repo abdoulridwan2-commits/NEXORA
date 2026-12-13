@@ -9,6 +9,9 @@ import { Menu, X, ArrowRight } from "lucide-react";
 // Importation du hook useState pour gérer le menu mobile.
 import { useState } from "react";
 
+// Link permet de naviguer entre les pages sans recharger le site.
+import { Link } from "react-router-dom";
+
 // Déclaration du composant Navbar.
 function Navbar() {
   // Cette variable indique si le menu mobile est ouvert.
@@ -54,22 +57,28 @@ function Navbar() {
           ))}
         </div>
 
-        {/* BOUTONS DE CONNEXION ET D'INSCRIPTION. */}
+        {/* BOUTONS DE CONNEXION ET D'INSCRIPTION SUR ORDINATEUR. */}
         <div className="hidden sm:flex items-center gap-3">
-          {/* Bouton de connexion. */}
-          <button className="px-5 py-3 rounded-xl text-green-900 font-semibold hover:bg-green-50 transition-all duration-300">
+          {/* Link dirige vers la page de connexion. */}
+          <Link
+            to="/login"
+            className="px-5 py-3 rounded-xl text-green-900 font-semibold hover:bg-green-50 transition-all duration-300"
+          >
             Connexion
-          </button>
+          </Link>
 
-          {/* Bouton principal avec un effet lumineux discret. */}
-          <button className="group flex items-center gap-2 bg-green-800 hover:bg-green-700 text-white px-5 py-3 rounded-xl font-semibold shadow-lg shadow-green-800/20 hover:shadow-green-700/40 hover:-translate-y-0.5 transition-all duration-300">
+          {/* Link dirige vers la page de création de compte. */}
+          <Link
+            to="/register"
+            className="group flex items-center gap-2 bg-green-800 hover:bg-green-700 text-white px-5 py-3 rounded-xl font-semibold shadow-lg shadow-green-800/20 hover:shadow-green-700/40 hover:-translate-y-0.5 transition-all duration-300"
+          >
             Créer un compte
             {/* Petite flèche animée. */}
             <ArrowRight
               size={18}
               className="group-hover:translate-x-1 transition-transform duration-300"
             />
-          </button>
+          </Link>
         </div>
 
         {/* BOUTON DU MENU MOBILE. */}
@@ -100,15 +109,25 @@ function Navbar() {
               </a>
             ))}
 
-            {/* Boutons mobiles de connexion et d'inscription. */}
+            {/* BOUTONS MOBILES DE CONNEXION ET D'INSCRIPTION. */}
             <div className="flex flex-col gap-3 pt-4 border-t border-gray-100">
-              <button className="text-green-900 font-semibold py-3 rounded-xl hover:bg-green-50">
+              {/* Lien vers la connexion et fermeture du menu mobile. */}
+              <Link
+                to="/login"
+                onClick={() => setMenuOpen(false)}
+                className="text-green-900 font-semibold py-3 rounded-xl hover:bg-green-50 text-center"
+              >
                 Connexion
-              </button>
+              </Link>
 
-              <button className="bg-green-800 hover:bg-green-700 text-white py-3 rounded-xl font-semibold shadow-md transition-all">
+              {/* Lien vers l'inscription et fermeture du menu mobile. */}
+              <Link
+                to="/register"
+                onClick={() => setMenuOpen(false)}
+                className="bg-green-800 hover:bg-green-700 text-white py-3 rounded-xl font-semibold shadow-md transition-all text-center"
+              >
                 Créer un compte
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -117,5 +136,5 @@ function Navbar() {
   );
 }
 
-// Exporte Navbar pour permettre son utilisation dans App.jsx.
+// Exporte Navbar pour permettre son utilisation dans les autres composants.
 export default Navbar;
