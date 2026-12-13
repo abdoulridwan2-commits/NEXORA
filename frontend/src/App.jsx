@@ -1,44 +1,27 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import Services from "./components/Services";
-import Opportunities from "./components/Opportunities";
-import HowItWorks from "./components/HowItWorks";
-import Approach from "./components/Approach";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+// Importation des pages de NEXORA.
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 function App() {
   return (
-    <>
-      {/* Barre de navigation principale */}
-      <Navbar />
+    // BrowserRouter permet de naviguer entre les pages sans recharger le site.
+    <BrowserRouter>
+      <Routes>
+        {/* Page d'accueil */}
+        <Route path="/" element={<Home />} />
 
-      {/* Section d'accueil : présentation de NEXORA */}
-      <Hero />
+        {/* Page de connexion */}
+        <Route path="/login" element={<Login />} />
 
-      {/* Présentation des services de la plateforme */}
-      <Services />
-
-      {/* Présentation des opportunités entrepreneuriales */}
-      <Opportunities />
-
-      {/* Présentation des quatre étapes du fonctionnement de NEXORA */}
-      <HowItWorks />
-
-      {/* Présentation de l'accompagnement par l'IA et les experts humains */}
-      <Approach />
-
-      {/* Pied de page de la plateforme */}
-      <footer className="bg-green-950 px-6 py-8 text-center text-white">
-        <p className="text-sm">
-          © {new Date().getFullYear()} NEXORA. Tous droits réservés.
-        </p>
-
-        <p className="mt-2 text-sm text-green-200">
-          Votre avenir commence aujourd'hui.
-        </p>
-      </footer>
-    </>
+        {/* Page d'inscription */}
+        <Route path="/register" element={<Register />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
-// Exportation du composant principal de l'application.
+// Exportation du composant principal.
 export default App;
