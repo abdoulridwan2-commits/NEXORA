@@ -1,7 +1,9 @@
 import { useState } from "react";
 
 // Importation de Link pour naviguer entre les pages sans recharger le site.
-import { Link } from "react-router-dom";
+// Link permet de naviguer entre les pages.
+// useLocation permet de connaître l'adresse de la page actuelle.
+import { Link, useLocation } from "react-router-dom";
 
 // Importation des icônes utilisées dans le tableau de bord.
 import {
@@ -50,6 +52,8 @@ const navigation = [
 
 function Dashboard() {
   // Cette variable contrôle l'ouverture du menu sur les petits écrans.
+  // Récupère l'adresse actuelle pour identifier la page sélectionnée.
+  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
