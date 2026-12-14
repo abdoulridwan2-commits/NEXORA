@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 // Importation de la page Assistant IA.
 import AssistantIA from "./pages/AssistantIA";
+
 // Importation de la page d'accueil.
 import Home from "./pages/Home";
 
@@ -21,6 +22,9 @@ import OpportunitiesPage from "./pages/OpportunitiesPage";
 
 // Importation de la page de gestion des projets.
 import MyProjects from "./pages/MyProjects";
+
+// Importation de la page de prise de rendez-vous.
+import Appointments from "./pages/Appointments";
 
 function App() {
   return (
@@ -56,6 +60,9 @@ function App() {
 
         {/* Page de l'assistant intelligent */}
         <Route path="/assistant" element={<AssistantIA />} />
+
+        {/* Page de prise de rendez-vous avec un expert */}
+        <Route path="/appointments" element={<Appointments />} />
       </Routes>
     </BrowserRouter>
   );
