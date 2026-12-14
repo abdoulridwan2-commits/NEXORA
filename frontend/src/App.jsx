@@ -1,8 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-// Importation de la page Assistant IA.
-import AssistantIA from "./pages/AssistantIA";
-
 // Importation de la page d'accueil.
 import Home from "./pages/Home";
 
@@ -14,58 +11,54 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 
-// Importation de la page de préparation à la retraite.
+// Importation des autres fonctionnalités.
 import RetirementPreparation from "./pages/RetirementPreparation";
-
-// Importation de la page de découverte des opportunités.
 import OpportunitiesPage from "./pages/OpportunitiesPage";
-
-// Importation de la page de gestion des projets.
 import MyProjects from "./pages/MyProjects";
-
-// Importation de la page de prise de rendez-vous.
+import AssistantIA from "./pages/AssistantIA";
 import Appointments from "./pages/Appointments";
+import Notifications from "./pages/Notifications";
 
 function App() {
   return (
-    // BrowserRouter active la navigation entre les différentes pages.
+    // BrowserRouter permet de naviguer entre les pages sans recharger le site.
     <BrowserRouter>
       <Routes>
-        {/* Page d'accueil de NEXORA */}
+        {/* Page d'accueil */}
         <Route path="/" element={<Home />} />
 
-        {/* Page de connexion des utilisateurs */}
+        {/* Authentification */}
         <Route path="/login" element={<Login />} />
-
-        {/* Page de création de compte */}
         <Route path="/register" element={<Register />} />
 
-        {/* Tableau de bord de l'utilisateur */}
+        {/* Espace utilisateur */}
         <Route path="/dashboard" element={<Dashboard />} />
-
-        {/* Page de consultation et modification du profil */}
         <Route path="/profile" element={<Profile />} />
 
-        {/* Page de préparation à la retraite */}
+        {/* Préparation à la retraite */}
         <Route
           path="/retirement-preparation"
           element={<RetirementPreparation />}
         />
 
-        {/* Page de découverte des opportunités */}
+        {/* Opportunités entrepreneuriales */}
         <Route path="/opportunities" element={<OpportunitiesPage />} />
 
-        {/* Page de gestion des projets */}
+        {/* Gestion des projets */}
         <Route path="/my-projects" element={<MyProjects />} />
 
-        {/* Page de l'assistant intelligent */}
+        {/* Assistant intelligent */}
         <Route path="/assistant" element={<AssistantIA />} />
 
-        {/* Page de prise de rendez-vous avec un expert */}
+        {/* Rendez-vous avec un expert */}
         <Route path="/appointments" element={<Appointments />} />
+
+        {/* Centre de notifications */}
+        <Route path="/notifications" element={<Notifications />} />
       </Routes>
     </BrowserRouter>
   );
 }
 
+// Exportation du composant principal.
 export default App;
