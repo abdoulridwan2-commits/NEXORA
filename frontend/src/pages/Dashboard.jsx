@@ -1,11 +1,10 @@
 import { useState } from "react";
 
-// Importation de Link pour naviguer entre les pages sans recharger le site.
-// Link permet de naviguer entre les pages.
-// useLocation permet de connaître l'adresse de la page actuelle.
+// Link permet de naviguer sans recharger le site.
+// useLocation permet de connaître la page actuellement ouverte.
 import { Link, useLocation } from "react-router-dom";
 
-// Importation des icônes utilisées dans le tableau de bord.
+// Importation des icônes utilisées dans le Dashboard.
 import {
   LayoutDashboard,
   UserRound,
@@ -29,8 +28,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-// Liens de navigation affichés dans la barre latérale.
-// Les pages qui existent déjà possèdent une propriété "path".
+// Liste des menus et des routes des pages déjà disponibles.
 const navigation = [
   {
     label: "Vue d'ensemble",
@@ -42,18 +40,40 @@ const navigation = [
     icon: UserRound,
     path: "/profile",
   },
-  { label: "Préparer ma retraite", icon: ClipboardList },
-  { label: "Opportunités", icon: BriefcaseBusiness },
-  { label: "Mes projets", icon: Target },
-  { label: "Assistant IA", icon: Bot },
-  { label: "Rendez-vous experts", icon: CalendarDays },
+  {
+    label: "Préparer ma retraite",
+    icon: ClipboardList,
+    path: "/retirement-preparation",
+  },
+  {
+    label: "Opportunités",
+    icon: BriefcaseBusiness,
+    path: "/opportunities",
+  },
+  {
+    label: "Mes projets",
+    icon: Target,
+    path: "/my-projects",
+  },
+  {
+    label: "Assistant IA",
+    icon: Bot,
+    path: "/assistant",
+  },
+  {
+    // Cette page sera créée dans une prochaine étape.
+    label: "Rendez-vous experts",
+    icon: CalendarDays,
+    path: null,
+  },
 ];
 
 function Dashboard() {
-  // Cette variable contrôle l'ouverture du menu sur les petits écrans.
-  // Récupère l'adresse actuelle pour identifier la page sélectionnée.
-  const location = useLocation();
+  // Contrôle l'ouverture du menu sur les petits écrans.
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Récupère l'adresse actuelle pour identifier le menu actif.
+  const location = useLocation();
 
   return (
     <div className="min-h-screen bg-[#f5f7f5] text-[#183b2b]">
@@ -74,6 +94,7 @@ function Dashboard() {
               <h1 className="text-xl font-bold tracking-wide text-[#174b35]">
                 NEXORA
               </h1>
+
               <p className="text-[10px] tracking-widest text-gray-400">
                 VOTRE AVENIR COMMENCE AUJOURD'HUI
               </p>
@@ -97,32 +118,36 @@ function Dashboard() {
 
           <nav className="space-y-2">
             {navigation.map((item) => {
-              // Chaque élément utilise son icône et son nom.
+              // Récupère l'icône correspondant au menu.
               const Icon = item.icon;
+
+              // Vérifie si le menu correspond à la page actuelle.
+              const isActive = location.pathname === item.path;
 
               return (
                 <div key={item.label}>
-                  {/* Les pages déjà créées utilisent Link pour naviguer. */}
+                  {/* Les pages existantes sont accessibles avec Link. */}
                   {item.path ? (
                     <Link
                       to={item.path}
                       onClick={() => setMenuOpen(false)}
                       className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
-                        item.active
+                        isActive
                           ? "bg-[#e9f2ec] text-[#174b35]"
                           : "text-gray-500 hover:bg-gray-50 hover:text-[#174b35]"
                       }`}
                     >
                       <Icon size={19} />
+
                       <span>{item.label}</span>
 
-                      {/* Indicateur de la page actuellement sélectionnée */}
-                      {location.pathname === item.path && (
+                      {/* Indicateur du menu actuellement sélectionné */}
+                      {isActive && (
                         <span className="ml-auto h-2 w-2 rounded-full bg-[#2d8056]"></span>
                       )}
                     </Link>
                   ) : (
-                    // Les pages qui ne sont pas encore développées sont désactivées.
+                    // Les pages pas encore créées restent désactivées.
                     <span
                       title="Cette fonctionnalité sera bientôt disponible."
                       className="flex cursor-not-allowed items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-400"
@@ -160,24 +185,30 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* Petit encadré de présentation de l'accompagnement */}
+        {/* Encadré de présentation de l'assistant IA */}
         <div className="m-5 rounded-2xl bg-[#174b35] p-5 text-white">
           <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
             <Bot size={21} />
           </div>
 
           <h3 className="font-semibold">Besoin d'aide ?</h3>
+
           <p className="mt-2 text-xs leading-5 text-white/70">
             Notre assistant intelligent vous accompagne dans vos projets.
           </p>
 
-          <span className="mt-4 flex cursor-not-allowed items-center gap-2 text-xs font-semibold text-white/60">
+          {/* Accès direct à la page Assistant IA */}
+          <Link
+            to="/assistant"
+            onClick={() => setMenuOpen(false)}
+            className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-white transition hover:text-[#b8dec5]"
+          >
             Découvrir l'assistant <ArrowRight size={15} />
-          </span>
+          </Link>
         </div>
       </aside>
 
-      {/* Fond sombre qui apparaît lorsque le menu mobile est ouvert */}
+      {/* Fond sombre lorsque le menu mobile est ouvert */}
       {menuOpen && (
         <button
           aria-label="Fermer le menu"
@@ -201,6 +232,7 @@ function Dashboard() {
 
             <div>
               <h2 className="font-semibold text-[#183b2b]">Tableau de bord</h2>
+
               <p className="hidden text-xs text-gray-400 sm:block">
                 Gérez votre avenir depuis un seul espace.
               </p>
@@ -230,6 +262,7 @@ function Dashboard() {
                 <p className="text-sm font-semibold text-gray-800">
                   Ridwan Abdoulaye
                 </p>
+
                 <p className="text-xs text-gray-400">Compte utilisateur</p>
               </div>
             </div>
@@ -255,14 +288,14 @@ function Dashboard() {
               </p>
             </div>
 
-            {/* Action principale */}
-            <a
-              href="#projets"
+            {/* Accès à la gestion des projets */}
+            <Link
+              to="/my-projects"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#174b35] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#103b29]"
             >
               <Plus size={18} />
               Nouveau projet
-            </a>
+            </Link>
           </section>
 
           {/* Cartes de statistiques */}
@@ -273,12 +306,14 @@ function Dashboard() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e9f2ec] text-[#246b45]">
                   <UserRound size={21} />
                 </div>
+
                 <span className="text-xs font-medium text-[#42815d]">
                   À compléter
                 </span>
               </div>
 
               <p className="mt-5 text-sm text-gray-500">Profil utilisateur</p>
+
               <h3 className="mt-1 text-2xl font-bold text-[#183b2b]">65%</h3>
 
               <div className="mt-4 h-2 overflow-hidden rounded-full bg-gray-100">
@@ -292,13 +327,16 @@ function Dashboard() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                   <BriefcaseBusiness size={21} />
                 </div>
+
                 <span className="text-xs font-medium text-blue-600">
                   Activité
                 </span>
               </div>
 
               <p className="mt-5 text-sm text-gray-500">Mes projets</p>
+
               <h3 className="mt-1 text-2xl font-bold text-[#183b2b]">02</h3>
+
               <p className="mt-3 text-xs text-gray-400">Projets enregistrés</p>
             </div>
 
@@ -308,13 +346,16 @@ function Dashboard() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
                   <TrendingUp size={21} />
                 </div>
+
                 <span className="text-xs font-medium text-orange-600">
                   À explorer
                 </span>
               </div>
 
               <p className="mt-5 text-sm text-gray-500">Opportunités</p>
+
               <h3 className="mt-1 text-2xl font-bold text-[#183b2b]">12</h3>
+
               <p className="mt-3 text-xs text-gray-400">
                 Opportunités disponibles
               </p>
@@ -326,18 +367,21 @@ function Dashboard() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
                   <CalendarDays size={21} />
                 </div>
+
                 <span className="text-xs font-medium text-purple-600">
                   Planification
                 </span>
               </div>
 
               <p className="mt-5 text-sm text-gray-500">Rendez-vous</p>
+
               <h3 className="mt-1 text-2xl font-bold text-[#183b2b]">01</h3>
+
               <p className="mt-3 text-xs text-gray-400">Rendez-vous à venir</p>
             </div>
           </section>
 
-          {/* Deuxième ligne : préparation retraite et assistant IA */}
+          {/* Préparation à la retraite et assistant IA */}
           <section className="mb-8 grid gap-6 xl:grid-cols-3">
             {/* Bloc de préparation à la retraite */}
             <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm xl:col-span-2">
@@ -367,6 +411,7 @@ function Dashboard() {
                   <span className="font-medium text-gray-600">
                     Progression de votre parcours
                   </span>
+
                   <span className="font-bold text-[#246b45]">35%</span>
                 </div>
 
@@ -381,9 +426,11 @@ function Dashboard() {
                   <span className="text-xs font-semibold text-[#42815d]">
                     ÉTAPE 01
                   </span>
+
                   <p className="mt-2 text-sm font-semibold text-[#183b2b]">
                     Mon profil
                   </p>
+
                   <p className="mt-1 text-xs text-gray-400">À compléter</p>
                 </div>
 
@@ -391,9 +438,11 @@ function Dashboard() {
                   <span className="text-xs font-semibold text-[#42815d]">
                     ÉTAPE 02
                   </span>
+
                   <p className="mt-2 text-sm font-semibold text-[#183b2b]">
                     Mon diagnostic
                   </p>
+
                   <p className="mt-1 text-xs text-gray-400">À commencer</p>
                 </div>
 
@@ -401,19 +450,29 @@ function Dashboard() {
                   <span className="text-xs font-semibold text-[#42815d]">
                     ÉTAPE 03
                   </span>
+
                   <p className="mt-2 text-sm font-semibold text-[#183b2b]">
                     Mon plan d'action
                   </p>
+
                   <p className="mt-1 text-xs text-gray-400">À venir</p>
                 </div>
               </div>
 
-              {/* Lien vers le profil, première étape déjà disponible */}
+              {/* Lien vers le profil utilisateur */}
               <Link
                 to="/profile"
                 className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#246b45] hover:gap-3"
               >
                 Compléter mon profil <ArrowRight size={17} />
+              </Link>
+
+              {/* Accès à la page de préparation à la retraite */}
+              <Link
+                to="/retirement-preparation"
+                className="ml-5 mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#246b45] hover:gap-3"
+              >
+                Voir mon parcours <ArrowRight size={17} />
               </Link>
             </div>
 
@@ -441,10 +500,14 @@ function Dashboard() {
                   assistant intelligent.
                 </p>
 
-                {/* Fonctionnalité à connecter lors du développement de l'assistant */}
-                <span className="mt-7 inline-flex cursor-not-allowed items-center gap-2 rounded-xl bg-white/20 px-4 py-3 text-sm font-semibold text-white/70">
-                  Bientôt disponible <ArrowUpRight size={17} />
-                </span>
+                {/* Lien vers la page de conversation avec l'assistant */}
+                <Link
+                  to="/assistant"
+                  onClick={() => setMenuOpen(false)}
+                  className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white/20 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/30"
+                >
+                  Découvrir l'assistant <ArrowUpRight size={17} />
+                </Link>
               </div>
             </div>
           </section>
@@ -459,14 +522,19 @@ function Dashboard() {
                 <h2 className="text-lg font-bold text-[#183b2b]">
                   Mes projets entrepreneuriaux
                 </h2>
+
                 <p className="mt-1 text-sm text-gray-500">
                   Retrouvez ici les projets que vous développez.
                 </p>
               </div>
 
-              <span className="inline-flex items-center gap-2 text-sm font-semibold text-gray-400">
+              {/* Lien vers la liste complète des projets */}
+              <Link
+                to="/my-projects"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#246b45] hover:gap-3"
+              >
                 Voir tous les projets <ChevronRight size={17} />
-              </span>
+              </Link>
             </div>
 
             {/* Exemple de projet enregistré */}
@@ -480,6 +548,7 @@ function Dashboard() {
                   <h3 className="text-sm font-bold text-[#183b2b]">
                     Projet entrepreneurial
                   </h3>
+
                   <p className="mt-1 text-xs text-gray-400">
                     Dernière mise à jour : récemment
                   </p>
@@ -489,29 +558,31 @@ function Dashboard() {
               <div className="flex items-center gap-4 sm:gap-8">
                 <div>
                   <p className="text-xs text-gray-400">Statut</p>
+
                   <span className="mt-1 inline-block rounded-full bg-orange-50 px-3 py-1 text-xs font-medium text-orange-600">
                     En préparation
                   </span>
                 </div>
 
-                <button
-                  aria-label="Consulter le projet"
-                  disabled
-                  className="cursor-not-allowed rounded-lg p-2 text-gray-300"
+                {/* Accès à la gestion des projets */}
+                <Link
+                  to="/my-projects"
+                  aria-label="Consulter les projets"
+                  className="rounded-lg p-2 text-[#246b45] transition hover:bg-[#e9f2ec]"
                 >
                   <ArrowUpRight size={20} />
-                </button>
+                </Link>
               </div>
             </div>
 
-            {/* Invitation à créer un nouveau projet : fonctionnalité à venir */}
-            <button
-              disabled
-              className="mt-4 flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-dashed border-gray-300 py-4 text-sm font-semibold text-gray-400"
+            {/* Accès à la création d'un nouveau projet */}
+            <Link
+              to="/my-projects"
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-gray-300 py-4 text-sm font-semibold text-[#246b45] transition hover:border-green-700 hover:bg-[#f5f8f5]"
             >
               <Plus size={18} />
-              Ajouter un projet — bientôt disponible
-            </button>
+              Ajouter un projet
+            </Link>
           </section>
 
           {/* Activité récente */}
@@ -520,6 +591,7 @@ function Dashboard() {
               <h2 className="text-lg font-bold text-[#183b2b]">
                 Activité récente
               </h2>
+
               <p className="mt-1 text-sm text-gray-500">
                 Suivez les dernières activités de votre espace.
               </p>
@@ -529,14 +601,17 @@ function Dashboard() {
               <div className="rounded-xl bg-[#e9f2ec] p-3 text-[#246b45]">
                 <UserRound size={19} />
               </div>
+
               <div className="flex-1">
                 <p className="text-sm font-medium text-gray-700">
                   Votre espace utilisateur a été créé.
                 </p>
+
                 <p className="mt-1 text-xs text-gray-400">
                   Bienvenue sur NEXORA
                 </p>
               </div>
+
               <span className="flex items-center gap-1 text-xs text-gray-400">
                 <Clock3 size={13} /> Récent
               </span>
@@ -546,14 +621,17 @@ function Dashboard() {
               <div className="rounded-xl bg-blue-50 p-3 text-blue-600">
                 <Target size={19} />
               </div>
+
               <div className="flex-1">
                 <p className="text-sm font-medium text-gray-700">
                   Découvrez les possibilités de votre espace.
                 </p>
+
                 <p className="mt-1 text-xs text-gray-400">
                   Explorez les services de NEXORA
                 </p>
               </div>
+
               <span className="flex items-center gap-1 text-xs text-gray-400">
                 <Clock3 size={13} /> Récent
               </span>
