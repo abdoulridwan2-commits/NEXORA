@@ -1,18 +1,28 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-// Importation des pages principales de NEXORA.
-// Importation de la page des opportunités.
-import OpportunitiesPage from "./pages/OpportunitiesPage";
-// Importation de la page de préparation à la retraite.
-import RetirementPreparation from "./pages/RetirementPreparation";
+// Importation de la page d'accueil.
 import Home from "./pages/Home";
+
+// Importation des pages d'authentification.
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+
+// Importation des pages de l'espace utilisateur.
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 
+// Importation de la page de préparation à la retraite.
+import RetirementPreparation from "./pages/RetirementPreparation";
+
+// Importation de la page de découverte des opportunités.
+import OpportunitiesPage from "./pages/OpportunitiesPage";
+
+// Importation de la page de gestion des projets.
+import MyProjects from "./pages/MyProjects";
+
 function App() {
   return (
+    // BrowserRouter active la navigation entre les différentes pages.
     <BrowserRouter>
       <Routes>
         {/* Page d'accueil de NEXORA */}
@@ -29,13 +39,18 @@ function App() {
 
         {/* Page de consultation et modification du profil */}
         <Route path="/profile" element={<Profile />} />
+
         {/* Page de préparation à la retraite */}
         <Route
           path="/retirement-preparation"
           element={<RetirementPreparation />}
         />
+
         {/* Page de découverte des opportunités */}
         <Route path="/opportunities" element={<OpportunitiesPage />} />
+
+        {/* Page de gestion des projets */}
+        <Route path="/my-projects" element={<MyProjects />} />
       </Routes>
     </BrowserRouter>
   );
