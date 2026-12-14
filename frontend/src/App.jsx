@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 // Importation des pages principales de NEXORA.
+// Importation de la page de préparation à la retraite.
+import RetirementPreparation from "./pages/RetirementPreparation";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -25,6 +27,11 @@ function App() {
 
         {/* Page de consultation et modification du profil */}
         <Route path="/profile" element={<Profile />} />
+        {/* Page de préparation à la retraite */}
+        <Route
+          path="/retirement-preparation"
+          element={<RetirementPreparation />}
+        />
       </Routes>
     </BrowserRouter>
   );
