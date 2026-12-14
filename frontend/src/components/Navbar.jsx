@@ -1,23 +1,23 @@
 /*
-  Navbar est le composant qui affiche
-  la barre de navigation de NEXORA.
+  Navbar affiche la barre de navigation principale de NEXORA.
+  Il permet aux visiteurs d'accéder aux différentes sections
+  et aux pages de connexion et d'inscription.
 */
 
-// Importation des icônes nécessaires depuis Lucide React.
+// Importation des icônes depuis Lucide React.
 import { Menu, X, ArrowRight } from "lucide-react";
 
-// Importation du hook useState pour gérer le menu mobile.
+// useState permet de gérer l'ouverture du menu mobile.
 import { useState } from "react";
 
-// Link permet de naviguer entre les pages sans recharger le site.
+// Link permet de naviguer entre les pages React sans rechargement.
 import { Link } from "react-router-dom";
 
-// Déclaration du composant Navbar.
 function Navbar() {
-  // Cette variable indique si le menu mobile est ouvert.
+  // État qui indique si le menu mobile est ouvert.
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Liste des liens de navigation de NEXORA.
+  // Liens vers les différentes sections de la page d'accueil.
   const navLinks = [
     { label: "Accueil", href: "#accueil" },
     { label: "Nos services", href: "#services" },
@@ -25,110 +25,120 @@ function Navbar() {
     { label: "À propos", href: "#approach" },
   ];
 
+  // Ferme le menu mobile après la sélection d'un lien.
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    // En-tête principal de la plateforme.
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
-      {/* Conteneur de navigation. */}
-      <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* LOGO NEXORA. */}
-        <a href="#accueil" className="flex items-center gap-3">
-          {/* Carré vert contenant la lettre N. */}
-          <div className="w-11 h-11 bg-gradient-to-br from-green-700 to-green-950 rounded-xl flex items-center justify-center shadow-lg shadow-green-800/20">
-            <span className="text-white text-2xl font-bold">N</span>
+    <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur-xl">
+      {/* Conteneur principal de la navigation */}
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-6 lg:px-8">
+        {/* Logo et nom de la plateforme */}
+        <a
+          href="#accueil"
+          onClick={closeMenu}
+          className="group flex items-center gap-3"
+          aria-label="NEXORA - Accueil"
+        >
+          {/* Symbole N avec dégradé vert */}
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-green-700 to-green-950 shadow-lg shadow-green-900/20 transition duration-300 group-hover:-translate-y-0.5 group-hover:shadow-green-800/40">
+            <span className="text-2xl font-extrabold text-white">N</span>
           </div>
 
-          {/* Nom de la plateforme. */}
+          {/* Nom de la marque */}
           <span className="text-2xl font-extrabold tracking-tight text-green-950">
             NEXORA
           </span>
         </a>
 
-        {/* LIENS DE NAVIGATION SUR ORDINATEUR. */}
-        <div className="hidden lg:flex items-center gap-8 text-sm font-semibold">
+        {/* Navigation visible sur ordinateur */}
+        <div className="hidden items-center gap-8 text-sm font-semibold lg:flex">
           {navLinks.map((link) => (
-            // Chaque lien conduit vers une section de la page.
             <a
               key={link.href}
               href={link.href}
-              className="relative text-gray-600 hover:text-green-800 transition-colors duration-300 after:absolute after:left-0 after:-bottom-2 after:w-0 after:h-0.5 after:bg-green-700 hover:after:w-full after:transition-all after:duration-300"
+              className="relative text-gray-600 transition-colors duration-300 hover:text-green-800 after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-0 after:bg-green-700 after:transition-all after:duration-300 hover:after:w-full"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        {/* BOUTONS DE CONNEXION ET D'INSCRIPTION SUR ORDINATEUR. */}
-        <div className="hidden sm:flex items-center gap-3">
-          {/* Link dirige vers la page de connexion. */}
+        {/* Boutons de connexion et d'inscription sur ordinateur */}
+        <div className="hidden items-center gap-3 sm:flex">
+          {/* Accès à la page de connexion */}
           <Link
             to="/login"
-            className="px-5 py-3 rounded-xl text-green-900 font-semibold hover:bg-green-50 transition-all duration-300"
+            className="rounded-xl px-5 py-3 font-semibold text-green-900 transition duration-300 hover:bg-green-50"
           >
             Connexion
           </Link>
 
-          {/* Link dirige vers la page de création de compte. */}
+          {/* Accès à la page d'inscription */}
           <Link
             to="/register"
-            className="group flex items-center gap-2 bg-green-800 hover:bg-green-700 text-white px-5 py-3 rounded-xl font-semibold shadow-lg shadow-green-800/20 hover:shadow-green-700/40 hover:-translate-y-0.5 transition-all duration-300"
+            className="group relative flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-green-800 to-green-950 px-5 py-3 font-semibold text-white shadow-lg shadow-green-900/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-green-800/30"
           >
-            Créer un compte
-            {/* Petite flèche animée. */}
+            {/* Effet lumineux au survol */}
+            <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full"></span>
+
+            <span className="relative">Créer un compte</span>
+
             <ArrowRight
               size={18}
-              className="group-hover:translate-x-1 transition-transform duration-300"
+              className="relative transition-transform duration-300 group-hover:translate-x-1"
             />
           </Link>
         </div>
 
-        {/* BOUTON DU MENU MOBILE. */}
+        {/* Bouton d'ouverture et de fermeture du menu mobile */}
         <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="lg:hidden p-2 rounded-lg text-green-900 hover:bg-green-50 transition-colors"
+          type="button"
+          onClick={() => setMenuOpen((previous) => !previous)}
+          className="rounded-xl p-2 text-green-950 transition hover:bg-green-50 lg:hidden"
           aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={menuOpen}
         >
-          {/* Affiche X si le menu est ouvert, sinon Menu. */}
           {menuOpen ? <X size={26} /> : <Menu size={26} />}
         </button>
       </nav>
 
-      {/* MENU DÉROULANT SUR MOBILE. */}
+      {/* Menu déroulant pour les téléphones et petites tablettes */}
       {menuOpen && (
-        <div className="lg:hidden bg-white border-t border-gray-100 px-6 py-5 shadow-lg">
-          {/* Liens de navigation mobile. */}
-          <div className="flex flex-col gap-5">
+        <div className="border-t border-gray-100 bg-white px-5 py-6 shadow-lg lg:hidden sm:px-6">
+          {/* Liens vers les sections de la page */}
+          <div className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="text-gray-700 font-semibold hover:text-green-700 transition-colors"
+                onClick={closeMenu}
+                className="rounded-xl px-4 py-3 font-semibold text-gray-700 transition hover:bg-green-50 hover:text-green-800"
               >
                 {link.label}
               </a>
             ))}
+          </div>
 
-            {/* BOUTONS MOBILES DE CONNEXION ET D'INSCRIPTION. */}
-            <div className="flex flex-col gap-3 pt-4 border-t border-gray-100">
-              {/* Lien vers la connexion et fermeture du menu mobile. */}
-              <Link
-                to="/login"
-                onClick={() => setMenuOpen(false)}
-                className="text-green-900 font-semibold py-3 rounded-xl hover:bg-green-50 text-center"
-              >
-                Connexion
-              </Link>
+          {/* Séparation entre navigation et boutons */}
+          <div className="mt-5 flex flex-col gap-3 border-t border-gray-100 pt-5">
+            {/* Connexion sur mobile */}
+            <Link
+              to="/login"
+              onClick={closeMenu}
+              className="rounded-xl border border-green-100 py-3 text-center font-semibold text-green-900 transition hover:bg-green-50"
+            >
+              Connexion
+            </Link>
 
-              {/* Lien vers l'inscription et fermeture du menu mobile. */}
-              <Link
-                to="/register"
-                onClick={() => setMenuOpen(false)}
-                className="bg-green-800 hover:bg-green-700 text-white py-3 rounded-xl font-semibold shadow-md transition-all text-center"
-              >
-                Créer un compte
-              </Link>
-            </div>
+            {/* Inscription sur mobile */}
+            <Link
+              to="/register"
+              onClick={closeMenu}
+              className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-green-800 to-green-950 py-3 font-semibold text-white shadow-md shadow-green-900/20 transition hover:shadow-lg"
+            >
+              Créer un compte
+              <ArrowRight size={18} />
+            </Link>
           </div>
         </div>
       )}
@@ -136,5 +146,5 @@ function Navbar() {
   );
 }
 
-// Exporte Navbar pour permettre son utilisation dans les autres composants.
+// Exportation du composant pour son utilisation dans App.jsx.
 export default Navbar;
