@@ -1,5 +1,8 @@
 import { useState } from "react";
 
+// Importation de Link pour naviguer entre les pages sans recharger le site.
+import { Link } from "react-router-dom";
+
 // Importation des icônes utilisées dans le tableau de bord.
 import {
   LayoutDashboard,
@@ -25,9 +28,19 @@ import {
 } from "lucide-react";
 
 // Liens de navigation affichés dans la barre latérale.
+// Les pages qui existent déjà possèdent une propriété "path".
 const navigation = [
-  { label: "Vue d'ensemble", icon: LayoutDashboard, active: true },
-  { label: "Mon profil", icon: UserRound },
+  {
+    label: "Vue d'ensemble",
+    icon: LayoutDashboard,
+    active: true,
+    path: "/dashboard",
+  },
+  {
+    label: "Mon profil",
+    icon: UserRound,
+    path: "/profile",
+  },
   { label: "Préparer ma retraite", icon: ClipboardList },
   { label: "Opportunités", icon: BriefcaseBusiness },
   { label: "Mes projets", icon: Target },
@@ -49,7 +62,7 @@ function Dashboard() {
       >
         {/* Logo et identité de NEXORA */}
         <div className="flex h-20 items-center justify-between border-b border-gray-100 px-7">
-          <a href="/" className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#174b35] text-xl font-bold text-white">
               N
             </div>
@@ -62,7 +75,7 @@ function Dashboard() {
                 VOTRE AVENIR COMMENCE AUJOURD'HUI
               </p>
             </div>
-          </a>
+          </Link>
 
           {/* Bouton de fermeture du menu mobile */}
           <button
@@ -85,24 +98,37 @@ function Dashboard() {
               const Icon = item.icon;
 
               return (
-                <a
-                  key={item.label}
-                  href="#"
-                  onClick={() => setMenuOpen(false)}
-                  className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
-                    item.active
-                      ? "bg-[#e9f2ec] text-[#174b35]"
-                      : "text-gray-500 hover:bg-gray-50 hover:text-[#174b35]"
-                  }`}
-                >
-                  <Icon size={19} />
-                  <span>{item.label}</span>
+                <div key={item.label}>
+                  {/* Les pages déjà créées utilisent Link pour naviguer. */}
+                  {item.path ? (
+                    <Link
+                      to={item.path}
+                      onClick={() => setMenuOpen(false)}
+                      className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
+                        item.active
+                          ? "bg-[#e9f2ec] text-[#174b35]"
+                          : "text-gray-500 hover:bg-gray-50 hover:text-[#174b35]"
+                      }`}
+                    >
+                      <Icon size={19} />
+                      <span>{item.label}</span>
 
-                  {/* Indicateur de la page actuellement sélectionnée */}
-                  {item.active && (
-                    <span className="ml-auto h-2 w-2 rounded-full bg-[#2d8056]"></span>
+                      {/* Indicateur de la page actuellement sélectionnée */}
+                      {item.active && (
+                        <span className="ml-auto h-2 w-2 rounded-full bg-[#2d8056]"></span>
+                      )}
+                    </Link>
+                  ) : (
+                    // Les pages qui ne sont pas encore développées sont désactivées.
+                    <span
+                      title="Cette fonctionnalité sera bientôt disponible."
+                      className="flex cursor-not-allowed items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-400"
+                    >
+                      <Icon size={19} />
+                      <span>{item.label}</span>
+                    </span>
                   )}
-                </a>
+                </div>
               );
             })}
           </nav>
@@ -113,21 +139,21 @@ function Dashboard() {
               Préférences
             </p>
 
-            <a
-              href="#"
-              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-gray-500 hover:bg-gray-50"
-            >
+            {/* Paramètres : page à développer ultérieurement */}
+            <span className="flex cursor-not-allowed items-center gap-3 rounded-xl px-4 py-3 text-sm text-gray-400">
               <Settings size={19} />
               Paramètres
-            </a>
+            </span>
 
-            <a
-              href="/login"
+            {/* Déconnexion : retour à la page de connexion */}
+            <Link
+              to="/login"
+              onClick={() => setMenuOpen(false)}
               className="mt-2 flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-red-500 hover:bg-red-50"
             >
               <LogOut size={19} />
               Déconnexion
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -142,12 +168,9 @@ function Dashboard() {
             Notre assistant intelligent vous accompagne dans vos projets.
           </p>
 
-          <a
-            href="#"
-            className="mt-4 flex items-center gap-2 text-xs font-semibold text-white"
-          >
+          <span className="mt-4 flex cursor-not-allowed items-center gap-2 text-xs font-semibold text-white/60">
             Découvrir l'assistant <ArrowRight size={15} />
-          </a>
+          </span>
         </div>
       </aside>
 
@@ -382,12 +405,13 @@ function Dashboard() {
                 </div>
               </div>
 
-              <a
-                href="#"
+              {/* Lien vers le profil, première étape déjà disponible */}
+              <Link
+                to="/profile"
                 className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#246b45] hover:gap-3"
               >
-                Continuer mon parcours <ArrowRight size={17} />
-              </a>
+                Compléter mon profil <ArrowRight size={17} />
+              </Link>
             </div>
 
             {/* Bloc de présentation de l'assistant IA */}
@@ -414,12 +438,10 @@ function Dashboard() {
                   assistant intelligent.
                 </p>
 
-                <a
-                  href="#"
-                  className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-[#174b35] transition hover:bg-[#e9f2ec]"
-                >
-                  Démarrer une conversation <ArrowUpRight size={17} />
-                </a>
+                {/* Fonctionnalité à connecter lors du développement de l'assistant */}
+                <span className="mt-7 inline-flex cursor-not-allowed items-center gap-2 rounded-xl bg-white/20 px-4 py-3 text-sm font-semibold text-white/70">
+                  Bientôt disponible <ArrowUpRight size={17} />
+                </span>
               </div>
             </div>
           </section>
@@ -439,12 +461,9 @@ function Dashboard() {
                 </p>
               </div>
 
-              <a
-                href="#"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#246b45]"
-              >
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-gray-400">
                 Voir tous les projets <ChevronRight size={17} />
-              </a>
+              </span>
             </div>
 
             {/* Exemple de projet enregistré */}
@@ -472,16 +491,23 @@ function Dashboard() {
                   </span>
                 </div>
 
-                <button className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-[#174b35]">
+                <button
+                  aria-label="Consulter le projet"
+                  disabled
+                  className="cursor-not-allowed rounded-lg p-2 text-gray-300"
+                >
                   <ArrowUpRight size={20} />
                 </button>
               </div>
             </div>
 
-            {/* Invitation à créer un nouveau projet */}
-            <button className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-gray-300 py-4 text-sm font-semibold text-gray-500 transition hover:border-[#3b9463] hover:bg-[#f5f8f5] hover:text-[#246b45]">
+            {/* Invitation à créer un nouveau projet : fonctionnalité à venir */}
+            <button
+              disabled
+              className="mt-4 flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-dashed border-gray-300 py-4 text-sm font-semibold text-gray-400"
+            >
               <Plus size={18} />
-              Ajouter un projet
+              Ajouter un projet — bientôt disponible
             </button>
           </section>
 
