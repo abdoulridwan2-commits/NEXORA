@@ -35,7 +35,6 @@ const navigation = [
   {
     label: "Vue d'ensemble",
     icon: LayoutDashboard,
-    active: true,
     path: "/dashboard",
   },
   {
@@ -118,7 +117,7 @@ function Dashboard() {
                       <span>{item.label}</span>
 
                       {/* Indicateur de la page actuellement sélectionnée */}
-                      {item.active && (
+                      {location.pathname === item.path && (
                         <span className="ml-auto h-2 w-2 rounded-full bg-[#2d8056]"></span>
                       )}
                     </Link>
