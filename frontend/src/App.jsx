@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+// Importation de la page Assistant IA.
+import AssistantIA from "./pages/AssistantIA";
 // Importation de la page d'accueil.
 import Home from "./pages/Home";
 
@@ -51,6 +53,9 @@ function App() {
 
         {/* Page de gestion des projets */}
         <Route path="/my-projects" element={<MyProjects />} />
+
+        {/* Page de l'assistant intelligent */}
+        <Route path="/assistant" element={<AssistantIA />} />
       </Routes>
     </BrowserRouter>
   );
