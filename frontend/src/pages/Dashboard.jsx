@@ -28,7 +28,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-// Liste des menus et des routes des pages déjà disponibles.
+// Liste des menus et des routes des pages disponibles.
 const navigation = [
   {
     label: "Vue d'ensemble",
@@ -61,10 +61,15 @@ const navigation = [
     path: "/assistant",
   },
   {
-    // Cette page sera créée dans une prochaine étape.
     label: "Rendez-vous experts",
     icon: CalendarDays,
     path: null,
+  },
+  {
+    // Accès à la page des notifications.
+    label: "Notifications",
+    icon: Bell,
+    path: "/notifications",
   },
 ];
 
@@ -103,7 +108,9 @@ function Dashboard() {
 
           {/* Bouton de fermeture du menu mobile */}
           <button
+            type="button"
             onClick={() => setMenuOpen(false)}
+            aria-label="Fermer le menu"
             className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 lg:hidden"
           >
             <X size={21} />
@@ -126,7 +133,7 @@ function Dashboard() {
 
               return (
                 <div key={item.label}>
-                  {/* Les pages existantes sont accessibles avec Link. */}
+                  {/* Les pages disponibles utilisent Link pour naviguer. */}
                   {item.path ? (
                     <Link
                       to={item.path}
@@ -147,7 +154,7 @@ function Dashboard() {
                       )}
                     </Link>
                   ) : (
-                    // Les pages pas encore créées restent désactivées.
+                    // Les pages pas encore disponibles restent désactivées.
                     <span
                       title="Cette fonctionnalité sera bientôt disponible."
                       className="flex cursor-not-allowed items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-400"
@@ -211,6 +218,7 @@ function Dashboard() {
       {/* Fond sombre lorsque le menu mobile est ouvert */}
       {menuOpen && (
         <button
+          type="button"
           aria-label="Fermer le menu"
           onClick={() => setMenuOpen(false)}
           className="fixed inset-0 z-40 bg-black/40 lg:hidden"
@@ -224,7 +232,9 @@ function Dashboard() {
           <div className="flex items-center gap-3">
             {/* Menu hamburger visible sur mobile */}
             <button
+              type="button"
               onClick={() => setMenuOpen(true)}
+              aria-label="Ouvrir le menu"
               className="rounded-lg p-2 hover:bg-gray-100 lg:hidden"
             >
               <Menu size={23} />
@@ -240,17 +250,27 @@ function Dashboard() {
           </div>
 
           <div className="flex items-center gap-3 sm:gap-5">
-            {/* Barre de recherche décorative pour cette première version */}
-            <button className="hidden items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-400 md:flex">
+            {/* Barre de recherche décorative */}
+            <button
+              type="button"
+              className="hidden items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-400 md:flex"
+            >
               <Search size={17} />
               Rechercher...
             </button>
 
-            {/* Bouton de notification */}
-            <button className="relative rounded-xl p-2.5 text-gray-500 hover:bg-gray-100">
+            {/* Cloche cliquable : ouvre la page Notifications */}
+            <Link
+              to="/notifications"
+              aria-label="Voir les notifications"
+              title="Voir les notifications"
+              className="relative rounded-xl p-2.5 text-gray-500 transition hover:bg-gray-100 hover:text-[#174b35]"
+            >
               <Bell size={20} />
+
+              {/* Indicateur visuel provisoire */}
               <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-orange-500"></span>
-            </button>
+            </Link>
 
             {/* Avatar et informations du compte fictif */}
             <div className="flex items-center gap-3 border-l border-gray-100 pl-3 sm:pl-5">
@@ -363,17 +383,13 @@ function Dashboard() {
 
             {/* Carte 4 : rendez-vous */}
             <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
-                  <CalendarDays size={21} />
-                </div>
-
-                <span className="text-xs font-medium text-purple-600">
-                  Planification
-                </span>
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
+                <CalendarDays size={21} />
               </div>
 
-              <p className="mt-5 text-sm text-gray-500">Rendez-vous</p>
+              <span className="mt-5 block text-sm text-gray-500">
+                Rendez-vous
+              </span>
 
               <h3 className="mt-1 text-2xl font-bold text-[#183b2b]">01</h3>
 
@@ -405,7 +421,7 @@ function Dashboard() {
                 </span>
               </div>
 
-              {/* Progression fictive du parcours de préparation */}
+              {/* Progression fictive du parcours */}
               <div className="mt-7">
                 <div className="mb-2 flex items-center justify-between text-sm">
                   <span className="font-medium text-gray-600">
@@ -459,21 +475,22 @@ function Dashboard() {
                 </div>
               </div>
 
-              {/* Lien vers le profil utilisateur */}
-              <Link
-                to="/profile"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#246b45] hover:gap-3"
-              >
-                Compléter mon profil <ArrowRight size={17} />
-              </Link>
+              {/* Liens vers les pages de préparation */}
+              <div className="mt-6 flex flex-wrap gap-5">
+                <Link
+                  to="/profile"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#246b45] hover:gap-3"
+                >
+                  Compléter mon profil <ArrowRight size={17} />
+                </Link>
 
-              {/* Accès à la page de préparation à la retraite */}
-              <Link
-                to="/retirement-preparation"
-                className="ml-5 mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#246b45] hover:gap-3"
-              >
-                Voir mon parcours <ArrowRight size={17} />
-              </Link>
+                <Link
+                  to="/retirement-preparation"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#246b45] hover:gap-3"
+                >
+                  Voir mon parcours <ArrowRight size={17} />
+                </Link>
+              </div>
             </div>
 
             {/* Bloc de présentation de l'assistant IA */}
@@ -500,7 +517,7 @@ function Dashboard() {
                   assistant intelligent.
                 </p>
 
-                {/* Lien vers la page de conversation avec l'assistant */}
+                {/* Lien vers la page de l'assistant */}
                 <Link
                   to="/assistant"
                   onClick={() => setMenuOpen(false)}
@@ -564,7 +581,6 @@ function Dashboard() {
                   </span>
                 </div>
 
-                {/* Accès à la gestion des projets */}
                 <Link
                   to="/my-projects"
                   aria-label="Consulter les projets"
@@ -649,4 +665,5 @@ function Dashboard() {
   );
 }
 
+// Exportation du composant pour son utilisation dans App.jsx.
 export default Dashboard;
