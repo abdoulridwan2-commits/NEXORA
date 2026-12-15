@@ -11,8 +11,9 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 
-// Importation du tableau de bord de l'espace expert.
+// Importation des pages de l'espace expert.
 import ExpertDashboard from "./pages/expert/ExpertDashboard";
+import ExpertProfile from "./pages/expert/ExpertProfile";
 
 // Importation des autres fonctionnalités.
 import RetirementPreparation from "./pages/RetirementPreparation";
@@ -40,6 +41,7 @@ function App() {
 
         {/* Espace expert */}
         <Route path="/expert/dashboard" element={<ExpertDashboard />} />
+        <Route path="/expert/profile" element={<ExpertProfile />} />
 
         {/* Préparation à la retraite */}
         <Route
