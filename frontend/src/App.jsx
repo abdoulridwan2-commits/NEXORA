@@ -32,6 +32,7 @@ import ExpertStatistics from "./pages/expert/ExpertStatistics";
 // ==========================================
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminUsers from "./pages/admin/AdminUsers";
+import AdminExperts from "./pages/admin/AdminExperts";
 
 // ==========================================
 // AUTRES FONCTIONNALITÉS
@@ -72,6 +73,7 @@ function App() {
         {/* ESPACE ADMINISTRATEUR */}
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
         <Route path="/admin/users" element={<AdminUsers />} />
+        <Route path="/admin/experts" element={<AdminExperts />} />
 
         {/* PRÉPARATION À LA RETRAITE */}
         <Route
@@ -99,6 +101,6 @@ function App() {
 }
 
 // ==========================================
-// EXPORTATION
+// EXPORTATION DU COMPOSANT PRINCIPAL
 // ==========================================
 export default App;
