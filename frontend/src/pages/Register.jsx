@@ -345,3 +345,4 @@ function Register() {
 
 // Exportation du composant Register.
 export default Register;
+
