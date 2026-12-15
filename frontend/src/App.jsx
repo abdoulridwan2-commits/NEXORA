@@ -15,6 +15,7 @@ import Profile from "./pages/Profile";
 import ExpertDashboard from "./pages/expert/ExpertDashboard";
 import ExpertProfile from "./pages/expert/ExpertProfile";
 import ExpertAppointments from "./pages/expert/ExpertAppointments";
+import ExpertBeneficiaries from "./pages/expert/ExpertBeneficiaries";
 
 // Importation des autres fonctionnalités.
 import RetirementPreparation from "./pages/RetirementPreparation";
@@ -44,6 +45,7 @@ function App() {
         <Route path="/expert/dashboard" element={<ExpertDashboard />} />
         <Route path="/expert/profile" element={<ExpertProfile />} />
         <Route path="/expert/appointments" element={<ExpertAppointments />} />
+        <Route path="/expert/beneficiaries" element={<ExpertBeneficiaries />} />
 
         {/* Préparation à la retraite */}
         <Route
