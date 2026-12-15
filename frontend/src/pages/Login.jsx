@@ -1,16 +1,50 @@
-// Importation de useState pour gérer l'affichage du mot de passe.
+// useState permet de gérer les données du formulaire.
 import { useState } from "react";
 
 // Importation des icônes depuis Lucide React.
-import { Eye, EyeOff, LockKeyhole, Mail, ArrowRight } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Mail,
+  ArrowRight,
+  UserRound,
+  BriefcaseBusiness,
+} from "lucide-react";
 
-// Importation de Link pour naviguer vers la page d'inscription.
-import { Link } from "react-router-dom";
+// Link permet de naviguer entre les pages.
+// useNavigate permet de rediriger après la connexion.
+import { Link, useNavigate } from "react-router-dom";
 
 // Déclaration du composant Login.
 function Login() {
   // Gère l'affichage ou le masquage du mot de passe.
   const [showPassword, setShowPassword] = useState(false);
+
+  // Stocke l'adresse e-mail saisie.
+  const [email, setEmail] = useState("");
+
+  // Stocke le mot de passe saisi.
+  const [password, setPassword] = useState("");
+
+  // Stocke le type de profil sélectionné.
+  const [role, setRole] = useState("user");
+
+  // Permet de changer de page après la soumission du formulaire.
+  const navigate = useNavigate();
+
+  // Cette fonction sera exécutée lorsque l'utilisateur soumet le formulaire.
+  function handleSubmit(event) {
+    // Empêche le rechargement automatique de la page.
+    event.preventDefault();
+
+    // Vérifie le profil choisi et redirige vers le bon espace.
+    if (role === "expert") {
+      navigate("/expert/dashboard");
+    } else {
+      navigate("/dashboard");
+    }
+  }
 
   return (
     <main className="min-h-screen bg-gray-50 flex items-center justify-center p-4 md:p-8">
@@ -89,11 +123,45 @@ function Login() {
             </p>
           </div>
 
-          {/* Formulaire de connexion provisoire. */}
-          <form
-            className="mt-9 space-y-6"
-            onSubmit={(event) => event.preventDefault()}
-          >
+          {/* Formulaire de connexion. */}
+          <form className="mt-9 space-y-6" onSubmit={handleSubmit}>
+            {/* Sélection du type de profil. */}
+            <div>
+              <label className="mb-3 block text-sm font-semibold text-gray-700">
+                Vous êtes :
+              </label>
+
+              <div className="grid grid-cols-2 gap-3">
+                {/* Option Utilisateur. */}
+                <button
+                  type="button"
+                  onClick={() => setRole("user")}
+                  className={`flex items-center justify-center gap-2 rounded-xl border py-4 text-sm font-semibold transition ${
+                    role === "user"
+                      ? "border-green-800 bg-green-50 text-green-900 ring-2 ring-green-800/10"
+                      : "border-gray-200 bg-white text-gray-500 hover:border-green-600"
+                  }`}
+                >
+                  <UserRound size={19} />
+                  Utilisateur
+                </button>
+
+                {/* Option Expert. */}
+                <button
+                  type="button"
+                  onClick={() => setRole("expert")}
+                  className={`flex items-center justify-center gap-2 rounded-xl border py-4 text-sm font-semibold transition ${
+                    role === "expert"
+                      ? "border-green-800 bg-green-50 text-green-900 ring-2 ring-green-800/10"
+                      : "border-gray-200 bg-white text-gray-500 hover:border-green-600"
+                  }`}
+                >
+                  <BriefcaseBusiness size={19} />
+                  Expert
+                </button>
+              </div>
+            </div>
+
             {/* Champ adresse e-mail. */}
             <div>
               <label
@@ -114,6 +182,8 @@ function Login() {
                   type="email"
                   placeholder="exemple@email.com"
                   autoComplete="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
                   required
                   className="w-full rounded-xl border border-gray-200 bg-gray-50 py-4 pl-12 pr-4 text-gray-800 outline-none transition focus:border-green-700 focus:bg-white focus:ring-4 focus:ring-green-700/10"
                 />
@@ -150,6 +220,8 @@ function Login() {
                   type={showPassword ? "text" : "password"}
                   placeholder="Entrez votre mot de passe"
                   autoComplete="current-password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
                   required
                   className="w-full rounded-xl border border-gray-200 bg-gray-50 py-4 pl-12 pr-12 text-gray-800 outline-none transition focus:border-green-700 focus:bg-white focus:ring-4 focus:ring-green-700/10"
                 />
@@ -170,7 +242,7 @@ function Login() {
               </div>
             </div>
 
-            {/* Bouton de connexion : l'authentification sera ajoutée avec le backend. */}
+            {/* Bouton de connexion. */}
             <button
               type="submit"
               className="group flex w-full items-center justify-center gap-3 rounded-xl bg-green-800 py-4 font-semibold text-white shadow-lg shadow-green-900/20 transition hover:-translate-y-0.5 hover:bg-green-900"
