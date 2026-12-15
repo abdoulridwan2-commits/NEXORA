@@ -31,6 +31,7 @@ import ExpertStatistics from "./pages/expert/ExpertStatistics";
 // ESPACE ADMINISTRATEUR
 // ==========================================
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminUsers from "./pages/admin/AdminUsers";
 
 // ==========================================
 // AUTRES FONCTIONNALITÉS
@@ -70,6 +71,7 @@ function App() {
 
         {/* ESPACE ADMINISTRATEUR */}
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Route path="/admin/users" element={<AdminUsers />} />
 
         {/* PRÉPARATION À LA RETRAITE */}
         <Route
