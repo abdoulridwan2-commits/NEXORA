@@ -11,6 +11,9 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 
+// Importation du tableau de bord de l'espace expert.
+import ExpertDashboard from "./pages/expert/ExpertDashboard";
+
 // Importation des autres fonctionnalités.
 import RetirementPreparation from "./pages/RetirementPreparation";
 import OpportunitiesPage from "./pages/OpportunitiesPage";
@@ -34,6 +37,9 @@ function App() {
         {/* Espace utilisateur */}
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/profile" element={<Profile />} />
+
+        {/* Espace expert */}
+        <Route path="/expert/dashboard" element={<ExpertDashboard />} />
 
         {/* Préparation à la retraite */}
         <Route
