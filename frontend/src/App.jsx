@@ -14,6 +14,7 @@ import Profile from "./pages/Profile";
 // Importation des pages de l'espace expert.
 import ExpertDashboard from "./pages/expert/ExpertDashboard";
 import ExpertProfile from "./pages/expert/ExpertProfile";
+import ExpertAppointments from "./pages/expert/ExpertAppointments";
 
 // Importation des autres fonctionnalités.
 import RetirementPreparation from "./pages/RetirementPreparation";
@@ -42,6 +43,7 @@ function App() {
         {/* Espace expert */}
         <Route path="/expert/dashboard" element={<ExpertDashboard />} />
         <Route path="/expert/profile" element={<ExpertProfile />} />
+        <Route path="/expert/appointments" element={<ExpertAppointments />} />
 
         {/* Préparation à la retraite */}
         <Route
@@ -58,7 +60,7 @@ function App() {
         {/* Assistant intelligent */}
         <Route path="/assistant" element={<AssistantIA />} />
 
-        {/* Rendez-vous avec un expert */}
+        {/* Rendez-vous avec un expert - espace utilisateur */}
         <Route path="/appointments" element={<Appointments />} />
 
         {/* Centre de notifications */}
