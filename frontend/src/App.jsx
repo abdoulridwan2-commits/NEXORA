@@ -16,6 +16,7 @@ import Register from "./pages/Register";
 // ==========================================
 import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
+import Diagnostic from "./pages/Diagnostic";
 
 // ==========================================
 // ESPACE EXPERT
@@ -64,6 +65,7 @@ function App() {
         {/* ESPACE UTILISATEUR */}
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/diagnostic" element={<Diagnostic />} />
 
         {/* ESPACE EXPERT */}
         <Route path="/expert/dashboard" element={<ExpertDashboard />} />
