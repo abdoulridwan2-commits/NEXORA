@@ -34,6 +34,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminUsers from "./pages/admin/AdminUsers";
 import AdminExperts from "./pages/admin/AdminExperts";
 import AdminProjects from "./pages/admin/AdminProjects";
+import AdminSettings from "./pages/admin/AdminSettings";
 
 // ==========================================
 // AUTRES FONCTIONNALITÉS
@@ -76,6 +77,7 @@ function App() {
         <Route path="/admin/users" element={<AdminUsers />} />
         <Route path="/admin/experts" element={<AdminExperts />} />
         <Route path="/admin/projects" element={<AdminProjects />} />
+        <Route path="/admin/settings" element={<AdminSettings />} />
 
         {/* PRÉPARATION À LA RETRAITE */}
         <Route
