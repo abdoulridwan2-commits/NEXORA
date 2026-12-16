@@ -1,7 +1,5 @@
+import { useEffect, useState } from "react";
 
-import { useState } from "react";
-
-// Importation des icônes de la page profil.
 import {
   UserRound,
   Mail,
@@ -14,24 +12,47 @@ import {
   ArrowLeft,
   Camera,
   ShieldCheck,
+  CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
 
+import { Link } from "react-router-dom";
+
+// Clé utilisée pour retrouver les données du profil dans le navigateur.
+const STORAGE_KEY = "nexora_user_profile";
+
+// Informations initiales utilisées lors de la première visite.
+const initialFormData = {
+  firstName: "Ridwan",
+  lastName: "Abdoulaye",
+  email: "abdoulridwan2@gmail.com",
+  phone: "",
+  city: "",
+  status: "active",
+  administration: "",
+  position: "",
+  experience: "",
+  objective: "both",
+};
+
 function Profile() {
-  // Ces états permettent de récupérer les informations saisies.
-  const [formData, setFormData] = useState({
-    firstName: "Ridwan",
-    lastName: "Abdoulaye",
-    email: "abdoulridwan2@gmail.com",
-    phone: "",
-    city: "",
-    status: "active",
-    administration: "",
-    position: "",
-    experience: "",
-    objective: "both",
+  // Récupération des données sauvegardées au chargement de la page.
+  const [formData, setFormData] = useState(() => {
+    try {
+      const savedData = localStorage.getItem(STORAGE_KEY);
+
+      return savedData
+        ? { ...initialFormData, ...JSON.parse(savedData) }
+        : initialFormData;
+    } catch {
+      return initialFormData;
+    }
   });
 
-  // Cette fonction met à jour le champ que l'utilisateur modifie.
+  const [success, setSuccess] = useState("");
+  const [error, setError] = useState("");
+
+  // Met à jour les champs du formulaire.
   const handleChange = (event) => {
     const { name, value } = event.target;
 
@@ -39,26 +60,75 @@ function Profile() {
       ...previousData,
       [name]: value,
     }));
+
+    setSuccess("");
+    setError("");
   };
 
-  // Pour cette première version, les données restent dans le navigateur.
+  // Sauvegarde des informations dans le navigateur.
   const handleSubmit = (event) => {
     event.preventDefault();
-    alert("Votre profil a été enregistré dans cette démonstration !");
+
+    setSuccess("");
+    setError("");
+
+    // Vérification des champs obligatoires.
+    if (
+      !formData.firstName.trim() ||
+      !formData.lastName.trim() ||
+      !formData.email.trim()
+    ) {
+      setError(
+        "Veuillez renseigner votre prénom, votre nom et votre adresse e-mail.",
+      );
+      return;
+    }
+
+    // Vérification du format de l'adresse e-mail.
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(formData.email)) {
+      setError("Veuillez saisir une adresse e-mail valide.");
+      return;
+    }
+
+    // Vérification des années de service.
+    if (
+      formData.status === "active" &&
+      formData.experience !== "" &&
+      Number(formData.experience) < 0
+    ) {
+      setError("Le nombre d'années de service ne peut pas être négatif.");
+      return;
+    }
+
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+      setSuccess("Votre profil a été enregistré avec succès sur cet appareil.");
+    } catch {
+      setError("Impossible d'enregistrer votre profil dans le navigateur.");
+    }
   };
+
+  // Création automatique des initiales de l'utilisateur.
+  const initials =
+    `${formData.firstName.trim().charAt(0)}${formData.lastName.trim().charAt(0)}`.toUpperCase();
+
+  // Prépare un aperçu dynamique du nom.
+  const fullName = `${formData.firstName} ${formData.lastName}`.trim();
 
   return (
     <div className="min-h-screen bg-[#f5f7f5] text-[#183b2b]">
-
-      {/* En-tête de la page profil */}
+      {/* EN-TÊTE */}
       <header className="border-b border-gray-100 bg-white px-5 py-5 sm:px-8">
         <div className="mx-auto flex max-w-5xl items-center gap-3">
-          <a
-            href="/dashboard"
+          <Link
+            to="/dashboard"
+            aria-label="Retour au tableau de bord"
             className="rounded-xl p-2 text-gray-500 transition hover:bg-gray-100 hover:text-[#174b35]"
           >
             <ArrowLeft size={21} />
-          </a>
+          </Link>
 
           <div>
             <h1 className="text-xl font-bold">Mon profil</h1>
@@ -69,21 +139,20 @@ function Profile() {
         </div>
       </header>
 
-      {/* Contenu principal */}
+      {/* CONTENU PRINCIPAL */}
       <main className="mx-auto max-w-5xl px-5 py-8 sm:px-8">
-
-        {/* Présentation du profil */}
+        {/* PRÉSENTATION DU PROFIL */}
         <section className="mb-7 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
           <div className="flex flex-col items-center gap-5 sm:flex-row">
-            {/* Avatar de démonstration */}
             <div className="relative">
               <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#e9f2ec] text-2xl font-bold text-[#174b35]">
-                RA
+                {initials || "N"}
               </div>
 
               <button
                 type="button"
                 aria-label="Modifier la photo"
+                title="La modification de photo sera disponible ultérieurement"
                 className="absolute bottom-0 right-0 rounded-full border-2 border-white bg-[#174b35] p-2 text-white"
               >
                 <Camera size={14} />
@@ -91,12 +160,12 @@ function Profile() {
             </div>
 
             <div className="text-center sm:text-left">
-              <h2 className="text-lg font-bold">
-                {formData.firstName} {formData.lastName}
-              </h2>
+              <h2 className="text-lg font-bold">{fullName || "Votre nom"}</h2>
+
               <p className="mt-1 text-sm text-gray-500">
                 Membre de la communauté NEXORA
               </p>
+
               <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-[#e9f2ec] px-3 py-1 text-xs font-medium text-[#246b45]">
                 <ShieldCheck size={14} />
                 Profil utilisateur
@@ -105,10 +174,9 @@ function Profile() {
           </div>
         </section>
 
-        {/* Formulaire de modification du profil */}
+        {/* FORMULAIRE */}
         <form onSubmit={handleSubmit} className="space-y-7">
-
-          {/* Informations personnelles */}
+          {/* INFORMATIONS PERSONNELLES */}
           <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
             <div className="mb-6 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e9f2ec] text-[#246b45]">
@@ -124,63 +192,93 @@ function Profile() {
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
-
-              {/* Champ prénom */}
+              {/* PRÉNOM */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-600">
-                  Prénom
+                <label
+                  htmlFor="firstName"
+                  className="mb-2 block text-sm font-medium text-gray-600"
+                >
+                  Prénom *
                 </label>
+
                 <input
+                  id="firstName"
                   type="text"
                   name="firstName"
                   value={formData.firstName}
                   onChange={handleChange}
                   placeholder="Votre prénom"
+                  required
                   className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#3b9463] focus:ring-2 focus:ring-[#3b9463]/10"
                 />
               </div>
 
-              {/* Champ nom */}
+              {/* NOM */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-600">
-                  Nom
+                <label
+                  htmlFor="lastName"
+                  className="mb-2 block text-sm font-medium text-gray-600"
+                >
+                  Nom *
                 </label>
+
                 <input
+                  id="lastName"
                   type="text"
                   name="lastName"
                   value={formData.lastName}
                   onChange={handleChange}
                   placeholder="Votre nom"
+                  required
                   className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#3b9463] focus:ring-2 focus:ring-[#3b9463]/10"
                 />
               </div>
 
-              {/* Champ adresse email */}
+              {/* EMAIL */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-600">
-                  Adresse email
+                <label
+                  htmlFor="email"
+                  className="mb-2 block text-sm font-medium text-gray-600"
+                >
+                  Adresse e-mail *
                 </label>
+
                 <div className="relative">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                  <Mail
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                    size={18}
+                  />
+
                   <input
+                    id="email"
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="exemple@email.com"
+                    required
                     className="w-full rounded-xl border border-gray-200 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-[#3b9463] focus:ring-2 focus:ring-[#3b9463]/10"
                   />
                 </div>
               </div>
 
-              {/* Champ téléphone */}
+              {/* TÉLÉPHONE */}
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-600">
+                <label
+                  htmlFor="phone"
+                  className="mb-2 block text-sm font-medium text-gray-600"
+                >
                   Téléphone
                 </label>
+
                 <div className="relative">
-                  <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                  <Phone
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                    size={18}
+                  />
+
                   <input
+                    id="phone"
                     type="tel"
                     name="phone"
                     value={formData.phone}
@@ -191,14 +289,23 @@ function Profile() {
                 </div>
               </div>
 
-              {/* Champ ville */}
+              {/* VILLE */}
               <div className="sm:col-span-2">
-                <label className="mb-2 block text-sm font-medium text-gray-600">
+                <label
+                  htmlFor="city"
+                  className="mb-2 block text-sm font-medium text-gray-600"
+                >
                   Ville de résidence
                 </label>
+
                 <div className="relative">
-                  <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                  <MapPin
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                    size={18}
+                  />
+
                   <input
+                    id="city"
                     type="text"
                     name="city"
                     value={formData.city}
@@ -211,7 +318,7 @@ function Profile() {
             </div>
           </section>
 
-          {/* Situation professionnelle */}
+          {/* SITUATION PROFESSIONNELLE */}
           <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
             <div className="mb-6 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
@@ -226,13 +333,17 @@ function Profile() {
               </div>
             </div>
 
-            {/* Choix entre fonctionnaire actif et retraité */}
+            {/* STATUT */}
             <div className="mb-5">
-              <label className="mb-2 block text-sm font-medium text-gray-600">
+              <label
+                htmlFor="status"
+                className="mb-2 block text-sm font-medium text-gray-600"
+              >
                 Votre situation actuelle
               </label>
 
               <select
+                id="status"
                 name="status"
                 value={formData.status}
                 onChange={handleChange}
@@ -243,17 +354,25 @@ function Profile() {
               </select>
             </div>
 
-            {/* Informations complémentaires pour les fonctionnaires actifs */}
+            {/* CHAMPS POUR LES FONCTIONNAIRES ACTIFS */}
             {formData.status === "active" && (
               <div className="grid gap-5 sm:grid-cols-2">
-
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-600">
+                  <label
+                    htmlFor="administration"
+                    className="mb-2 block text-sm font-medium text-gray-600"
+                  >
                     Administration ou ministère
                   </label>
+
                   <div className="relative">
-                    <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                    <Building2
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                      size={18}
+                    />
+
                     <input
+                      id="administration"
                       type="text"
                       name="administration"
                       value={formData.administration}
@@ -265,10 +384,15 @@ function Profile() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-600">
+                  <label
+                    htmlFor="position"
+                    className="mb-2 block text-sm font-medium text-gray-600"
+                  >
                     Poste ou fonction
                   </label>
+
                   <input
+                    id="position"
                     type="text"
                     name="position"
                     value={formData.position}
@@ -279,12 +403,21 @@ function Profile() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-600">
+                  <label
+                    htmlFor="experience"
+                    className="mb-2 block text-sm font-medium text-gray-600"
+                  >
                     Années de service
                   </label>
+
                   <div className="relative">
-                    <CalendarDays className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                    <CalendarDays
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                      size={18}
+                    />
+
                     <input
+                      id="experience"
                       type="number"
                       name="experience"
                       min="0"
@@ -298,16 +431,16 @@ function Profile() {
               </div>
             )}
 
-            {/* Message spécifique aux retraités */}
+            {/* MESSAGE POUR LES RETRAITÉS */}
             {formData.status === "retired" && (
               <div className="rounded-xl bg-[#f5f8f5] p-4 text-sm leading-6 text-gray-600">
-                Vous pouvez compléter vos informations pour bénéficier
-                d'un accompagnement adapté à votre situation de retraité.
+                Vous pouvez compléter vos informations pour bénéficier d'un
+                accompagnement adapté à votre situation de retraité.
               </div>
             )}
           </section>
 
-          {/* Objectifs de l'utilisateur */}
+          {/* OBJECTIFS */}
           <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
             <div className="mb-6 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
@@ -322,21 +455,22 @@ function Profile() {
               </div>
             </div>
 
-            {/* Sélection de l'objectif principal */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-600">
+              <label
+                htmlFor="objective"
+                className="mb-2 block text-sm font-medium text-gray-600"
+              >
                 Mon objectif
               </label>
 
               <select
+                id="objective"
                 name="objective"
                 value={formData.objective}
                 onChange={handleChange}
                 className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#3b9463]"
               >
-                <option value="retirement">
-                  Préparer ma retraite
-                </option>
+                <option value="retirement">Préparer ma retraite</option>
                 <option value="entrepreneurship">
                   Créer ou développer une entreprise
                 </option>
@@ -347,14 +481,35 @@ function Profile() {
             </div>
           </section>
 
-          {/* Boutons d'action du formulaire */}
+          {/* MESSAGES DE CONFIRMATION ET D'ERREUR */}
+          {success && (
+            <div
+              role="status"
+              className="flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800"
+            >
+              <CheckCircle2 size={20} className="shrink-0" />
+              <p>{success}</p>
+            </div>
+          )}
+
+          {error && (
+            <div
+              role="alert"
+              className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+            >
+              <AlertCircle size={20} className="shrink-0" />
+              <p>{error}</p>
+            </div>
+          )}
+
+          {/* BOUTONS */}
           <div className="flex flex-col justify-end gap-3 sm:flex-row">
-            <a
-              href="/dashboard"
+            <Link
+              to="/dashboard"
               className="rounded-xl border border-gray-200 bg-white px-6 py-3 text-center text-sm font-semibold text-gray-600 transition hover:bg-gray-50"
             >
               Annuler
-            </a>
+            </Link>
 
             <button
               type="submit"
@@ -366,7 +521,7 @@ function Profile() {
           </div>
         </form>
 
-        {/* Pied de page */}
+        {/* PIED DE PAGE */}
         <footer className="py-8 text-center text-xs text-gray-400">
           © 2026 NEXORA. Tous droits réservés.
         </footer>
