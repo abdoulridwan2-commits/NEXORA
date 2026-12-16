@@ -33,6 +33,7 @@ import ExpertStatistics from "./pages/expert/ExpertStatistics";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminUsers from "./pages/admin/AdminUsers";
 import AdminExperts from "./pages/admin/AdminExperts";
+import AdminProjects from "./pages/admin/AdminProjects";
 
 // ==========================================
 // AUTRES FONCTIONNALITÉS
@@ -74,6 +75,7 @@ function App() {
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
         <Route path="/admin/users" element={<AdminUsers />} />
         <Route path="/admin/experts" element={<AdminExperts />} />
+        <Route path="/admin/projects" element={<AdminProjects />} />
 
         {/* PRÉPARATION À LA RETRAITE */}
         <Route
@@ -84,7 +86,7 @@ function App() {
         {/* OPPORTUNITÉS ENTREPRENEURIALES */}
         <Route path="/opportunities" element={<OpportunitiesPage />} />
 
-        {/* GESTION DES PROJETS */}
+        {/* PROJETS DE L'UTILISATEUR */}
         <Route path="/my-projects" element={<MyProjects />} />
 
         {/* ASSISTANT INTELLIGENT */}
