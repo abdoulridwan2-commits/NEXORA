@@ -40,6 +40,76 @@ const navigation = [
   { label: "Notifications", icon: Bell, path: "/notifications" },
 ];
 
+// Éléments accessibles depuis la recherche.
+// Chaque élément possède un titre, une description et une destination.
+const searchItems = [
+  {
+    title: "Tableau de bord",
+    description: "Vue d'ensemble de votre espace personnel",
+    path: "/dashboard",
+    keywords: "accueil statistiques espace personnel",
+    icon: LayoutDashboard,
+  },
+  {
+    title: "Mon profil",
+    description: "Consulter et modifier vos informations personnelles",
+    path: "/profile",
+    keywords: "compte utilisateur informations identité",
+    icon: UserRound,
+  },
+  {
+    title: "Préparer ma retraite",
+    description: "Construire votre projet de préparation à la retraite",
+    path: "/retirement-preparation",
+    keywords: "retraite pension avenir préparation",
+    icon: Wallet,
+  },
+  {
+    title: "Mon diagnostic",
+    description: "Compléter ou consulter votre diagnostic",
+    path: "/diagnostic",
+    keywords: "évaluation situation besoins diagnostic",
+    icon: ClipboardList,
+  },
+  {
+    title: "Opportunités",
+    description: "Explorer les opportunités entrepreneuriales",
+    path: "/opportunities",
+    keywords: "entrepreneuriat agriculture commerce investissement",
+    icon: BriefcaseBusiness,
+  },
+  {
+    title: "Mes projets",
+    description: "Consulter et gérer vos projets",
+    path: "/my-projects",
+    keywords: "projet entreprise création suivi activité",
+    icon: Target,
+  },
+  {
+    title: "Assistant IA",
+    description: "Obtenir des idées et des conseils",
+    path: "/assistant",
+    keywords: "intelligence artificielle aide conseils chatbot",
+    icon: Bot,
+  },
+  {
+    title: "Notifications",
+    description: "Consulter vos notifications",
+    path: "/notifications",
+    keywords: "alertes messages informations",
+    icon: Bell,
+  },
+];
+
+// Normalise le texte pour faciliter la recherche.
+// Par exemple : "Retraite" devient "retraite".
+const normalizeText = (text) =>
+  text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+
 // Récupère le statut du diagnostic sauvegardé dans le navigateur.
 const getDiagnosticStatus = () => {
   try {
@@ -62,10 +132,31 @@ const getDiagnosticStatus = () => {
 function Dashboard() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // États de la recherche.
+  const [search, setSearch] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+
   // Vérifie si le diagnostic a déjà été terminé.
   const [diagnosticCompleted] = useState(getDiagnosticStatus);
 
   const location = useLocation();
+
+  // Filtre les éléments selon le texte saisi.
+  const filteredSearchItems = search.trim()
+    ? searchItems.filter((item) => {
+        const searchableText = normalizeText(
+          `${item.title} ${item.description} ${item.keywords}`,
+        );
+
+        return searchableText.includes(normalizeText(search));
+      })
+    : [];
+
+  // Ferme les résultats après avoir choisi une destination.
+  const closeSearch = () => {
+    setSearch("");
+    setSearchOpen(false);
+  };
 
   return (
     <div className="min-h-screen bg-[#f5f7f5] text-[#183b2b]">
@@ -221,14 +312,118 @@ function Dashboard() {
           </div>
 
           <div className="flex items-center gap-3 sm:gap-5">
-            <button
-              type="button"
-              className="hidden items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-400 md:flex"
-            >
-              <Search size={17} />
-              Rechercher...
-            </button>
+            {/* RECHERCHE FONCTIONNELLE */}
+            <div className="relative hidden md:block">
+              <div className="flex w-64 items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5 transition focus-within:border-[#3b9463] focus-within:ring-2 focus-within:ring-[#3b9463]/10 lg:w-72">
+                <Search size={18} className="shrink-0 text-gray-400" />
 
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(event) => {
+                    setSearch(event.target.value);
+                    setSearchOpen(true);
+                  }}
+                  onFocus={() => setSearchOpen(true)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      closeSearch();
+                    }
+                  }}
+                  placeholder="Rechercher..."
+                  aria-label="Rechercher dans NEXORA"
+                  aria-expanded={searchOpen && search.trim().length > 0}
+                  className="w-full bg-transparent text-sm text-gray-700 outline-none placeholder:text-gray-400"
+                />
+
+                {search && (
+                  <button
+                    type="button"
+                    onClick={closeSearch}
+                    aria-label="Effacer la recherche"
+                    className="shrink-0 rounded-md p-1 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700"
+                  >
+                    <X size={15} />
+                  </button>
+                )}
+              </div>
+
+              {/* LISTE DES RÉSULTATS */}
+              {searchOpen && search.trim().length > 0 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Fermer les résultats de recherche"
+                    onClick={() => setSearchOpen(false)}
+                    className="fixed inset-0 z-30 cursor-default"
+                  />
+
+                  <div className="absolute right-0 top-full z-40 mt-2 w-80 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl lg:w-96">
+                    <div className="border-b border-gray-100 px-4 py-3">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                        Résultats de recherche
+                      </p>
+                    </div>
+
+                    {filteredSearchItems.length > 0 ? (
+                      <div className="max-h-80 overflow-y-auto p-2">
+                        {filteredSearchItems.map((item) => {
+                          const Icon = item.icon;
+
+                          return (
+                            <Link
+                              key={item.path}
+                              to={item.path}
+                              onClick={closeSearch}
+                              className="flex items-center gap-3 rounded-xl p-3 transition hover:bg-[#f5f8f5]"
+                            >
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e9f2ec] text-[#246b45]">
+                                <Icon size={19} />
+                              </div>
+
+                              <div className="min-w-0 flex-1">
+                                <p className="text-sm font-semibold text-[#183b2b]">
+                                  {item.title}
+                                </p>
+
+                                <p className="mt-1 text-xs text-gray-400">
+                                  {item.description}
+                                </p>
+                              </div>
+
+                              <ArrowRight
+                                size={16}
+                                className="shrink-0 text-gray-400"
+                              />
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="px-5 py-8 text-center">
+                        <Search size={25} className="mx-auto text-gray-300" />
+
+                        <p className="mt-3 text-sm font-semibold text-gray-700">
+                          Aucun résultat trouvé
+                        </p>
+
+                        <p className="mt-1 text-xs text-gray-400">
+                          Essayez un autre mot-clé.
+                        </p>
+                      </div>
+                    )}
+
+                    <div className="border-t border-gray-100 bg-gray-50 px-4 py-2">
+                      <p className="text-[11px] text-gray-400">
+                        Recherchez une rubrique de votre espace NEXORA.
+                      </p>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+
+            {/* NOTIFICATIONS */}
             <Link
               to="/notifications"
               aria-label="Voir les notifications"
@@ -239,6 +434,7 @@ function Dashboard() {
               <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-orange-500" />
             </Link>
 
+            {/* PROFIL UTILISATEUR */}
             <div className="flex items-center gap-3 border-l border-gray-100 pl-3 sm:pl-5">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e5efe8] font-bold text-[#174b35]">
                 RA
