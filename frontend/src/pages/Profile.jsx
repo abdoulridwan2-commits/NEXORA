@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import {
   UserRound,
@@ -18,14 +18,13 @@ import {
 
 import { Link } from "react-router-dom";
 
-// Clé utilisée pour retrouver les données du profil dans le navigateur.
-const STORAGE_KEY = "nexora_user_profile";
+import { getCurrentUser, getUserProfile, saveUserProfile } from "../utils/auth";
 
-// Informations initiales utilisées lors de la première visite.
+// Informations initiales : aucune identité personnelle n'est prédéfinie.
 const initialFormData = {
-  firstName: "Ridwan",
-  lastName: "Abdoulaye",
-  email: "abdoulridwan2@gmail.com",
+  firstName: "",
+  lastName: "",
+  email: "",
   phone: "",
   city: "",
   status: "active",
@@ -36,17 +35,38 @@ const initialFormData = {
 };
 
 function Profile() {
-  // Récupération des données sauvegardées au chargement de la page.
+  // Récupération du compte actuellement connecté.
   const [formData, setFormData] = useState(() => {
-    try {
-      const savedData = localStorage.getItem(STORAGE_KEY);
+    const user = getCurrentUser();
 
-      return savedData
-        ? { ...initialFormData, ...JSON.parse(savedData) }
-        : initialFormData;
-    } catch {
+    // Si aucun utilisateur n'est connecté, on utilise des champs vides.
+    if (!user) {
       return initialFormData;
     }
+
+    // Récupération du profil personnel de cet utilisateur.
+    const savedProfile = getUserProfile();
+
+    // Si le profil existe déjà, on le recharge.
+    if (savedProfile) {
+      return {
+        ...initialFormData,
+        ...savedProfile,
+        email: user.email,
+      };
+    }
+
+    // Première ouverture du profil : récupération des données du compte.
+    const nameParts = (user.fullname || "").trim().split(/\s+/);
+
+    return {
+      ...initialFormData,
+      firstName: nameParts[0] || "",
+      lastName: nameParts.slice(1).join(" "),
+      email: user.email || "",
+      phone: user.phone || "",
+      status: user.profile === "retraite" ? "retired" : "active",
+    };
   });
 
   const [success, setSuccess] = useState("");
@@ -65,12 +85,19 @@ function Profile() {
     setError("");
   };
 
-  // Sauvegarde des informations dans le navigateur.
+  // Enregistrement du profil de l'utilisateur connecté.
   const handleSubmit = (event) => {
     event.preventDefault();
 
     setSuccess("");
     setError("");
+
+    const user = getCurrentUser();
+
+    if (!user) {
+      setError("Vous devez être connecté pour modifier votre profil.");
+      return;
+    }
 
     // Vérification des champs obligatoires.
     if (
@@ -80,6 +107,14 @@ function Profile() {
     ) {
       setError(
         "Veuillez renseigner votre prénom, votre nom et votre adresse e-mail.",
+      );
+      return;
+    }
+
+    // L'adresse e-mail du profil doit correspondre au compte connecté.
+    if (formData.email.trim().toLowerCase() !== user.email.toLowerCase()) {
+      setError(
+        "L'adresse e-mail du profil doit correspondre à celle de votre compte.",
       );
       return;
     }
@@ -103,18 +138,29 @@ function Profile() {
     }
 
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+      // On conserve toujours l'adresse e-mail du compte connecté.
+      const profileToSave = {
+        ...formData,
+        email: user.email,
+      };
+
+      saveUserProfile(profileToSave);
+
+      setFormData(profileToSave);
       setSuccess("Votre profil a été enregistré avec succès sur cet appareil.");
-    } catch {
-      setError("Impossible d'enregistrer votre profil dans le navigateur.");
+    } catch (saveError) {
+      setError(
+        saveError.message ||
+          "Impossible d'enregistrer votre profil dans le navigateur.",
+      );
     }
   };
 
-  // Création automatique des initiales de l'utilisateur.
+  // Création automatique des initiales.
   const initials =
     `${formData.firstName.trim().charAt(0)}${formData.lastName.trim().charAt(0)}`.toUpperCase();
 
-  // Prépare un aperçu dynamique du nom.
+  // Préparation du nom complet.
   const fullName = `${formData.firstName} ${formData.lastName}`.trim();
 
   return (
@@ -481,7 +527,7 @@ function Profile() {
             </div>
           </section>
 
-          {/* MESSAGES DE CONFIRMATION ET D'ERREUR */}
+          {/* MESSAGES */}
           {success && (
             <div
               role="status"
