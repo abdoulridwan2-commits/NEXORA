@@ -5,7 +5,7 @@
 */
 
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Mail, MapPin, ArrowRight } from "lucide-react";
+import { ArrowUpRight, Mail, ArrowRight } from "lucide-react";
 
 function Footer() {
   // Récupère automatiquement l'année actuelle pour le copyright.
@@ -18,7 +18,6 @@ function Footer() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* COLONNE 1 : IDENTITÉ DE NEXORA */}
           <div className="lg:col-span-1">
-            {/* Logo et nom de la plateforme. */}
             <Link to="/" className="inline-flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-green-400 to-green-600 text-2xl font-extrabold text-white shadow-lg">
                 N
@@ -29,7 +28,6 @@ function Footer() {
               </span>
             </Link>
 
-            {/* Présentation de la plateforme. */}
             <p className="mt-6 max-w-xs text-sm leading-7 text-green-100/70">
               Une plateforme pour accompagner les fonctionnaires actifs et
               retraités dans la préparation de leur avenir et le développement
@@ -142,7 +140,6 @@ function Footer() {
               concrétisation de vos ambitions.
             </p>
 
-            {/* Bouton d'inscription. */}
             <Link
               to="/register"
               className="group inline-flex items-center gap-3 rounded-xl bg-green-500 px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-green-400"
@@ -154,7 +151,6 @@ function Footer() {
               />
             </Link>
 
-            {/* Bouton de connexion. */}
             <div className="mt-5">
               <Link
                 to="/login"
@@ -164,6 +160,21 @@ function Footer() {
                 <ArrowRight size={16} />
               </Link>
             </div>
+
+            {/* EMAIL DU DÉVELOPPEUR */}
+            <div className="mt-7">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-green-300">
+                Contact développeur
+              </p>
+
+              <a
+                href="mailto:abdoulridwan2@gmail.com"
+                className="inline-flex items-center gap-2 text-sm text-green-100/70 transition-colors hover:text-green-300"
+              >
+                <Mail size={16} />
+                abdoulridwan2@gmail.com
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -171,12 +182,10 @@ function Footer() {
       {/* LIGNE DE SÉPARATION */}
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-7 text-center md:flex-row md:text-left">
-          {/* Copyright dynamique. */}
           <p className="text-xs text-green-100/60">
             © {currentYear} NEXORA. Tous droits réservés.
           </p>
 
-          {/* Liens complémentaires. */}
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-green-100/60">
             <Link to="/" className="transition-colors hover:text-green-300">
               Accueil
@@ -196,6 +205,14 @@ function Footer() {
               Connexion
             </Link>
           </div>
+        </div>
+
+        {/* SIGNATURE DU DÉVELOPPEUR */}
+        <div className="border-t border-white/5 px-6 py-4 text-center">
+          <p className="text-xs italic text-green-100/60">
+            Développé par{" "}
+            <span className="font-semibold text-green-300">Ridw@n</span>
+          </p>
         </div>
       </div>
     </footer>
