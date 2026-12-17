@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -11,7 +11,11 @@ import {
   Lightbulb,
   Wallet,
   CheckCircle2,
+  RotateCcw,
 } from "lucide-react";
+
+// Clé utilisée pour retrouver les réponses dans le navigateur.
+const STORAGE_KEY = "nexora_diagnostic";
 
 const steps = [
   { title: "Situation professionnelle", icon: BriefcaseBusiness },
@@ -31,10 +35,67 @@ const initialAnswers = {
   experience: "",
 };
 
+// Récupère les données sauvegardées dans le navigateur.
+const getSavedDiagnostic = () => {
+  try {
+    const savedData = localStorage.getItem(STORAGE_KEY);
+
+    if (!savedData) {
+      return null;
+    }
+
+    const parsedData = JSON.parse(savedData);
+
+    return {
+      answers: {
+        ...initialAnswers,
+        ...parsedData.answers,
+        goals: Array.isArray(parsedData.answers?.goals)
+          ? parsedData.answers.goals
+          : [],
+      },
+      currentStep: Number.isInteger(parsedData.currentStep)
+        ? Math.min(Math.max(parsedData.currentStep, 0), steps.length - 1)
+        : 0,
+      completed: parsedData.completed === true,
+    };
+  } catch (error) {
+    console.error("Impossible de récupérer le diagnostic :", error);
+    return null;
+  }
+};
+
 function Diagnostic() {
-  const [currentStep, setCurrentStep] = useState(0);
-  const [answers, setAnswers] = useState(initialAnswers);
-  const [completed, setCompleted] = useState(false);
+  // Initialise le formulaire avec les anciennes réponses si elles existent.
+  const [savedData] = useState(getSavedDiagnostic);
+
+  const [currentStep, setCurrentStep] = useState(
+    () => savedData?.currentStep ?? 0,
+  );
+
+  const [answers, setAnswers] = useState(
+    () => savedData?.answers ?? initialAnswers,
+  );
+
+  const [completed, setCompleted] = useState(
+    () => savedData?.completed ?? false,
+  );
+
+  // Sauvegarde automatiquement les changements.
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          answers,
+          currentStep,
+          completed,
+        }),
+      );
+    } catch (error) {
+      console.error("Impossible de sauvegarder le diagnostic :", error);
+    }
+  }, [answers, currentStep, completed]);
 
   const progress = ((currentStep + 1) / steps.length) * 100;
 
@@ -81,6 +142,13 @@ function Diagnostic() {
     if (currentStep > 0) {
       setCurrentStep((step) => step - 1);
     }
+  };
+
+  // Recommence le diagnostic avec un formulaire vide.
+  const restartDiagnostic = () => {
+    setAnswers(initialAnswers);
+    setCurrentStep(0);
+    setCompleted(false);
   };
 
   const Option = ({ selected, onClick, children }) => (
@@ -307,6 +375,7 @@ function Diagnostic() {
     }
   };
 
+  // Affichage du récapitulatif final.
   if (completed) {
     return (
       <div className="min-h-screen bg-[#f5f7f5] px-4 py-12">
@@ -378,14 +447,23 @@ function Diagnostic() {
           </div>
 
           <p className="mt-5 text-xs leading-5 text-gray-400">
-            Cette première version présente uniquement vos réponses. L'analyse
-            personnalisée et l'enregistrement du diagnostic seront intégrés
-            ultérieurement.
+            Vos réponses sont conservées dans le navigateur de cet appareil.
+            L'analyse personnalisée et l'enregistrement sur le serveur seront
+            intégrés ultérieurement.
           </p>
+
+          <button
+            type="button"
+            onClick={restartDiagnostic}
+            className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-green-800 px-5 py-3 font-semibold text-green-800 transition hover:bg-green-50"
+          >
+            <RotateCcw size={18} />
+            Recommencer le diagnostic
+          </button>
 
           <Link
             to="/dashboard"
-            className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-green-800 px-5 py-3 font-semibold text-white transition hover:bg-green-900"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-green-800 px-5 py-3 font-semibold text-white transition hover:bg-green-900"
           >
             Retour au tableau de bord
             <ArrowRight size={18} />
