@@ -1,10 +1,6 @@
 import { useState } from "react";
-
-// Link permet de naviguer sans recharger le site.
-// useLocation permet de connaître la page actuellement ouverte.
 import { Link, useLocation } from "react-router-dom";
 
-// Importation des icônes utilisées dans le Dashboard.
 import {
   LayoutDashboard,
   UserRound,
@@ -28,67 +24,57 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-// Liste des menus et des routes des pages disponibles.
+// Menus de navigation du tableau de bord.
 const navigation = [
-  {
-    label: "Vue d'ensemble",
-    icon: LayoutDashboard,
-    path: "/dashboard",
-  },
-  {
-    label: "Mon profil",
-    icon: UserRound,
-    path: "/profile",
-  },
+  { label: "Vue d'ensemble", icon: LayoutDashboard, path: "/dashboard" },
+  { label: "Mon profil", icon: UserRound, path: "/profile" },
   {
     label: "Préparer ma retraite",
     icon: ClipboardList,
     path: "/retirement-preparation",
   },
-  {
-    label: "Opportunités",
-    icon: BriefcaseBusiness,
-    path: "/opportunities",
-  },
-  {
-    label: "Mes projets",
-    icon: Target,
-    path: "/my-projects",
-  },
-  {
-    label: "Assistant IA",
-    icon: Bot,
-    path: "/assistant",
-  },
-  {
-    label: "Rendez-vous experts",
-    icon: CalendarDays,
-    path: null,
-  },
-  {
-    // Accès à la page des notifications.
-    label: "Notifications",
-    icon: Bell,
-    path: "/notifications",
-  },
+  { label: "Opportunités", icon: BriefcaseBusiness, path: "/opportunities" },
+  { label: "Mes projets", icon: Target, path: "/my-projects" },
+  { label: "Assistant IA", icon: Bot, path: "/assistant" },
+  { label: "Rendez-vous experts", icon: CalendarDays, path: null },
+  { label: "Notifications", icon: Bell, path: "/notifications" },
 ];
 
+// Récupère le statut du diagnostic sauvegardé dans le navigateur.
+const getDiagnosticStatus = () => {
+  try {
+    const savedData = localStorage.getItem("nexora_diagnostic");
+
+    if (!savedData) {
+      return false;
+    }
+
+    const diagnostic = JSON.parse(savedData);
+
+    return diagnostic.completed === true;
+  } catch (error) {
+    console.error("Erreur lors de la récupération du diagnostic :", error);
+
+    return false;
+  }
+};
+
 function Dashboard() {
-  // Contrôle l'ouverture du menu sur les petits écrans.
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Récupère l'adresse actuelle pour identifier le menu actif.
+  // Vérifie si le diagnostic a déjà été terminé.
+  const [diagnosticCompleted] = useState(getDiagnosticStatus);
+
   const location = useLocation();
 
   return (
     <div className="min-h-screen bg-[#f5f7f5] text-[#183b2b]">
-      {/* Barre latérale de navigation */}
+      {/* BARRE LATÉRALE */}
       <aside
         className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-gray-100 bg-white transition-transform duration-300 lg:translate-x-0 ${
           menuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        {/* Logo et identité de NEXORA */}
         <div className="flex h-20 items-center justify-between border-b border-gray-100 px-7">
           <Link to="/" className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#174b35] text-xl font-bold text-white">
@@ -106,7 +92,6 @@ function Dashboard() {
             </div>
           </Link>
 
-          {/* Bouton de fermeture du menu mobile */}
           <button
             type="button"
             onClick={() => setMenuOpen(false)}
@@ -117,7 +102,6 @@ function Dashboard() {
           </button>
         </div>
 
-        {/* Navigation principale */}
         <div className="flex-1 overflow-y-auto px-5 py-7">
           <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-widest text-gray-400">
             Menu principal
@@ -125,15 +109,11 @@ function Dashboard() {
 
           <nav className="space-y-2">
             {navigation.map((item) => {
-              // Récupère l'icône correspondant au menu.
               const Icon = item.icon;
-
-              // Vérifie si le menu correspond à la page actuelle.
               const isActive = location.pathname === item.path;
 
               return (
                 <div key={item.label}>
-                  {/* Les pages disponibles utilisent Link pour naviguer. */}
                   {item.path ? (
                     <Link
                       to={item.path}
@@ -145,16 +125,13 @@ function Dashboard() {
                       }`}
                     >
                       <Icon size={19} />
-
                       <span>{item.label}</span>
 
-                      {/* Indicateur du menu actuellement sélectionné */}
                       {isActive && (
-                        <span className="ml-auto h-2 w-2 rounded-full bg-[#2d8056]"></span>
+                        <span className="ml-auto h-2 w-2 rounded-full bg-[#2d8056]" />
                       )}
                     </Link>
                   ) : (
-                    // Les pages pas encore disponibles restent désactivées.
                     <span
                       title="Cette fonctionnalité sera bientôt disponible."
                       className="flex cursor-not-allowed items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-400"
@@ -168,19 +145,16 @@ function Dashboard() {
             })}
           </nav>
 
-          {/* Paramètres et déconnexion */}
           <div className="mt-10 border-t border-gray-100 pt-6">
             <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-widest text-gray-400">
               Préférences
             </p>
 
-            {/* Paramètres : page à développer ultérieurement */}
             <span className="flex cursor-not-allowed items-center gap-3 rounded-xl px-4 py-3 text-sm text-gray-400">
               <Settings size={19} />
               Paramètres
             </span>
 
-            {/* Déconnexion : retour à la page de connexion */}
             <Link
               to="/login"
               onClick={() => setMenuOpen(false)}
@@ -192,7 +166,6 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* Encadré de présentation de l'assistant IA */}
         <div className="m-5 rounded-2xl bg-[#174b35] p-5 text-white">
           <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
             <Bot size={21} />
@@ -204,7 +177,6 @@ function Dashboard() {
             Notre assistant intelligent vous accompagne dans vos projets.
           </p>
 
-          {/* Accès direct à la page Assistant IA */}
           <Link
             to="/assistant"
             onClick={() => setMenuOpen(false)}
@@ -215,7 +187,7 @@ function Dashboard() {
         </div>
       </aside>
 
-      {/* Fond sombre lorsque le menu mobile est ouvert */}
+      {/* FOND DU MENU MOBILE */}
       {menuOpen && (
         <button
           type="button"
@@ -225,12 +197,11 @@ function Dashboard() {
         />
       )}
 
-      {/* Zone principale du tableau de bord */}
+      {/* CONTENU PRINCIPAL */}
       <main className="min-h-screen lg:ml-72">
-        {/* Barre supérieure */}
+        {/* BARRE SUPÉRIEURE */}
         <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-gray-100 bg-white/95 px-5 backdrop-blur-md sm:px-8 lg:px-10">
           <div className="flex items-center gap-3">
-            {/* Menu hamburger visible sur mobile */}
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
@@ -250,7 +221,6 @@ function Dashboard() {
           </div>
 
           <div className="flex items-center gap-3 sm:gap-5">
-            {/* Barre de recherche décorative */}
             <button
               type="button"
               className="hidden items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-400 md:flex"
@@ -259,7 +229,6 @@ function Dashboard() {
               Rechercher...
             </button>
 
-            {/* Cloche cliquable : ouvre la page Notifications */}
             <Link
               to="/notifications"
               aria-label="Voir les notifications"
@@ -267,12 +236,9 @@ function Dashboard() {
               className="relative rounded-xl p-2.5 text-gray-500 transition hover:bg-gray-100 hover:text-[#174b35]"
             >
               <Bell size={20} />
-
-              {/* Indicateur visuel provisoire */}
-              <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-orange-500"></span>
+              <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-orange-500" />
             </Link>
 
-            {/* Avatar et informations du compte fictif */}
             <div className="flex items-center gap-3 border-l border-gray-100 pl-3 sm:pl-5">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e5efe8] font-bold text-[#174b35]">
                 RA
@@ -289,9 +255,9 @@ function Dashboard() {
           </div>
         </header>
 
-        {/* Contenu du tableau de bord */}
+        {/* CORPS DU TABLEAU DE BORD */}
         <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-10">
-          {/* Message de bienvenue */}
+          {/* BIENVENUE */}
           <section className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-center">
             <div>
               <p className="mb-2 text-sm font-medium text-[#42815d]">
@@ -308,7 +274,6 @@ function Dashboard() {
               </p>
             </div>
 
-            {/* Accès à la gestion des projets */}
             <Link
               to="/my-projects"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#174b35] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#103b29]"
@@ -318,9 +283,8 @@ function Dashboard() {
             </Link>
           </section>
 
-          {/* Cartes de statistiques */}
+          {/* STATISTIQUES */}
           <section className="mb-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {/* Carte 1 : progression du profil */}
             <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e9f2ec] text-[#246b45]">
@@ -337,11 +301,10 @@ function Dashboard() {
               <h3 className="mt-1 text-2xl font-bold text-[#183b2b]">65%</h3>
 
               <div className="mt-4 h-2 overflow-hidden rounded-full bg-gray-100">
-                <div className="h-full w-[65%] rounded-full bg-[#3b9463]"></div>
+                <div className="h-full w-[65%] rounded-full bg-[#3b9463]" />
               </div>
             </div>
 
-            {/* Carte 2 : projets entrepreneuriaux */}
             <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
@@ -360,7 +323,6 @@ function Dashboard() {
               <p className="mt-3 text-xs text-gray-400">Projets enregistrés</p>
             </div>
 
-            {/* Carte 3 : opportunités */}
             <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
@@ -381,7 +343,6 @@ function Dashboard() {
               </p>
             </div>
 
-            {/* Carte 4 : rendez-vous */}
             <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
                 <CalendarDays size={21} />
@@ -397,9 +358,8 @@ function Dashboard() {
             </div>
           </section>
 
-          {/* Préparation à la retraite et assistant IA */}
+          {/* PRÉPARATION À LA RETRAITE ET ASSISTANT IA */}
           <section className="mb-8 grid gap-6 xl:grid-cols-3">
-            {/* Bloc de préparation à la retraite */}
             <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm xl:col-span-2">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
@@ -421,7 +381,7 @@ function Dashboard() {
                 </span>
               </div>
 
-              {/* Progression fictive du parcours */}
+              {/* PROGRESSION DU PARCOURS */}
               <div className="mt-7">
                 <div className="mb-2 flex items-center justify-between text-sm">
                   <span className="font-medium text-gray-600">
@@ -432,12 +392,13 @@ function Dashboard() {
                 </div>
 
                 <div className="h-2.5 overflow-hidden rounded-full bg-gray-100">
-                  <div className="h-full w-[35%] rounded-full bg-[#3b9463]"></div>
+                  <div className="h-full w-[35%] rounded-full bg-[#3b9463]" />
                 </div>
               </div>
 
-              {/* Étapes du parcours */}
+              {/* ÉTAPES DU PARCOURS */}
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                {/* ÉTAPE 1 */}
                 <div className="rounded-xl bg-[#f5f8f5] p-4">
                   <span className="text-xs font-semibold text-[#42815d]">
                     ÉTAPE 01
@@ -450,7 +411,16 @@ function Dashboard() {
                   <p className="mt-1 text-xs text-gray-400">À compléter</p>
                 </div>
 
-                <div className="rounded-xl bg-[#f5f8f5] p-4">
+                {/* ÉTAPE 2 : DIAGNOSTIC DYNAMIQUE */}
+                <Link
+                  to="/diagnostic"
+                  onClick={() => setMenuOpen(false)}
+                  className={`block rounded-xl border p-4 transition hover:shadow-sm ${
+                    diagnosticCompleted
+                      ? "border-green-200 bg-green-50 hover:bg-green-100"
+                      : "border-transparent bg-[#f5f8f5] hover:border-green-200 hover:bg-[#e9f2ec]"
+                  }`}
+                >
                   <span className="text-xs font-semibold text-[#42815d]">
                     ÉTAPE 02
                   </span>
@@ -459,9 +429,26 @@ function Dashboard() {
                     Mon diagnostic
                   </p>
 
-                  <p className="mt-1 text-xs text-gray-400">À commencer</p>
-                </div>
+                  <p
+                    className={`mt-1 text-xs font-medium ${
+                      diagnosticCompleted ? "text-green-700" : "text-orange-600"
+                    }`}
+                  >
+                    {diagnosticCompleted
+                      ? "✓ Diagnostic terminé"
+                      : "À compléter"}
+                  </p>
 
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#246b45]">
+                    {diagnosticCompleted
+                      ? "Consulter mon diagnostic"
+                      : "Commencer le diagnostic"}
+
+                    <ArrowRight size={14} />
+                  </span>
+                </Link>
+
+                {/* ÉTAPE 3 */}
                 <div className="rounded-xl bg-[#f5f8f5] p-4">
                   <span className="text-xs font-semibold text-[#42815d]">
                     ÉTAPE 03
@@ -475,7 +462,7 @@ function Dashboard() {
                 </div>
               </div>
 
-              {/* Liens vers les pages de préparation */}
+              {/* LIENS DE PRÉPARATION */}
               <div className="mt-6 flex flex-wrap gap-5">
                 <Link
                   to="/profile"
@@ -493,10 +480,10 @@ function Dashboard() {
               </div>
             </div>
 
-            {/* Bloc de présentation de l'assistant IA */}
+            {/* ASSISTANT IA */}
             <div className="relative overflow-hidden rounded-2xl bg-[#174b35] p-6 text-white shadow-sm">
-              <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-white/5"></div>
-              <div className="absolute -bottom-16 -left-12 h-48 w-48 rounded-full bg-white/5"></div>
+              <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-white/5" />
+              <div className="absolute -bottom-16 -left-12 h-48 w-48 rounded-full bg-white/5" />
 
               <div className="relative">
                 <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-white/15">
@@ -517,7 +504,6 @@ function Dashboard() {
                   assistant intelligent.
                 </p>
 
-                {/* Lien vers la page de l'assistant */}
                 <Link
                   to="/assistant"
                   onClick={() => setMenuOpen(false)}
@@ -529,7 +515,7 @@ function Dashboard() {
             </div>
           </section>
 
-          {/* Section des projets entrepreneuriaux */}
+          {/* MES PROJETS */}
           <section
             id="projets"
             className="mb-8 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
@@ -545,7 +531,6 @@ function Dashboard() {
                 </p>
               </div>
 
-              {/* Lien vers la liste complète des projets */}
               <Link
                 to="/my-projects"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#246b45] hover:gap-3"
@@ -554,7 +539,6 @@ function Dashboard() {
               </Link>
             </div>
 
-            {/* Exemple de projet enregistré */}
             <div className="flex flex-col justify-between gap-4 rounded-xl border border-gray-100 p-4 sm:flex-row sm:items-center">
               <div className="flex items-center gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e9f2ec] text-[#246b45]">
@@ -591,7 +575,6 @@ function Dashboard() {
               </div>
             </div>
 
-            {/* Accès à la création d'un nouveau projet */}
             <Link
               to="/my-projects"
               className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-gray-300 py-4 text-sm font-semibold text-[#246b45] transition hover:border-green-700 hover:bg-[#f5f8f5]"
@@ -601,7 +584,7 @@ function Dashboard() {
             </Link>
           </section>
 
-          {/* Activité récente */}
+          {/* ACTIVITÉ RÉCENTE */}
           <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
             <div className="mb-5">
               <h2 className="text-lg font-bold text-[#183b2b]">
@@ -654,7 +637,7 @@ function Dashboard() {
             </div>
           </section>
 
-          {/* Pied de page */}
+          {/* PIED DE PAGE */}
           <footer className="py-8 text-center text-xs text-gray-400">
             © 2026 NEXORA. Tous droits réservés.
             <p className="mt-1">Entreprendre. Préparer. Développer.</p>
@@ -665,5 +648,4 @@ function Dashboard() {
   );
 }
 
-// Exportation du composant pour son utilisation dans App.jsx.
 export default Dashboard;
