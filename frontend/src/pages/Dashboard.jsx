@@ -36,12 +36,11 @@ const navigation = [
   { label: "Opportunités", icon: BriefcaseBusiness, path: "/opportunities" },
   { label: "Mes projets", icon: Target, path: "/my-projects" },
   { label: "Assistant IA", icon: Bot, path: "/assistant" },
-  { label: "Rendez-vous experts", icon: CalendarDays, path: null },
+  { label: "Rendez-vous experts", icon: CalendarDays, path: "/appointments" },
   { label: "Notifications", icon: Bell, path: "/notifications" },
 ];
 
 // Éléments accessibles depuis la recherche.
-// Chaque élément possède un titre, une description et une destination.
 const searchItems = [
   {
     title: "Tableau de bord",
@@ -93,16 +92,29 @@ const searchItems = [
     icon: Bot,
   },
   {
+    title: "Rendez-vous experts",
+    description: "Prendre et consulter vos demandes de rendez-vous",
+    path: "/appointments",
+    keywords: "rendez-vous expert calendrier réservation rencontre",
+    icon: CalendarDays,
+  },
+  {
     title: "Notifications",
     description: "Consulter vos notifications",
     path: "/notifications",
     keywords: "alertes messages informations",
     icon: Bell,
   },
+  {
+    title: "Paramètres",
+    description: "Gérer les préférences de votre compte",
+    path: "/settings",
+    keywords: "paramètres préférences configuration compte sécurité",
+    icon: Settings,
+  },
 ];
 
 // Normalise le texte pour faciliter la recherche.
-// Par exemple : "Retraite" devient "retraite".
 const normalizeText = (text) =>
   text
     .toLowerCase()
@@ -110,7 +122,7 @@ const normalizeText = (text) =>
     .replace(/[\u0300-\u036f]/g, "")
     .trim();
 
-// Récupère le statut du diagnostic sauvegardé dans le navigateur.
+// Récupère le statut du diagnostic sauvegardé.
 const getDiagnosticStatus = () => {
   try {
     const savedData = localStorage.getItem("nexora_diagnostic");
@@ -124,20 +136,30 @@ const getDiagnosticStatus = () => {
     return diagnostic.completed === true;
   } catch (error) {
     console.error("Erreur lors de la récupération du diagnostic :", error);
-
     return false;
+  }
+};
+
+// Récupère les demandes de rendez-vous enregistrées localement.
+const getAppointmentCount = () => {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem("nexora_appointments") || "[]",
+    );
+
+    return Array.isArray(saved) ? saved.length : 0;
+  } catch {
+    return 0;
   }
 };
 
 function Dashboard() {
   const [menuOpen, setMenuOpen] = useState(false);
-
-  // États de la recherche.
   const [search, setSearch] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
 
-  // Vérifie si le diagnostic a déjà été terminé.
   const [diagnosticCompleted] = useState(getDiagnosticStatus);
+  const [appointmentCount] = useState(getAppointmentCount);
 
   const location = useLocation();
 
@@ -152,10 +174,16 @@ function Dashboard() {
       })
     : [];
 
-  // Ferme les résultats après avoir choisi une destination.
+  // Ferme les résultats après navigation.
   const closeSearch = () => {
     setSearch("");
     setSearchOpen(false);
+  };
+
+  // Ferme le menu mobile et la recherche.
+  const closeNavigation = () => {
+    setMenuOpen(false);
+    closeSearch();
   };
 
   return (
@@ -204,34 +232,23 @@ function Dashboard() {
               const isActive = location.pathname === item.path;
 
               return (
-                <div key={item.label}>
-                  {item.path ? (
-                    <Link
-                      to={item.path}
-                      onClick={() => setMenuOpen(false)}
-                      className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
-                        isActive
-                          ? "bg-[#e9f2ec] text-[#174b35]"
-                          : "text-gray-500 hover:bg-gray-50 hover:text-[#174b35]"
-                      }`}
-                    >
-                      <Icon size={19} />
-                      <span>{item.label}</span>
+                <Link
+                  key={item.label}
+                  to={item.path}
+                  onClick={closeNavigation}
+                  className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
+                    isActive
+                      ? "bg-[#e9f2ec] text-[#174b35]"
+                      : "text-gray-500 hover:bg-gray-50 hover:text-[#174b35]"
+                  }`}
+                >
+                  <Icon size={19} />
+                  <span>{item.label}</span>
 
-                      {isActive && (
-                        <span className="ml-auto h-2 w-2 rounded-full bg-[#2d8056]" />
-                      )}
-                    </Link>
-                  ) : (
-                    <span
-                      title="Cette fonctionnalité sera bientôt disponible."
-                      className="flex cursor-not-allowed items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-400"
-                    >
-                      <Icon size={19} />
-                      <span>{item.label}</span>
-                    </span>
+                  {isActive && (
+                    <span className="ml-auto h-2 w-2 rounded-full bg-[#2d8056]" />
                   )}
-                </div>
+                </Link>
               );
             })}
           </nav>
@@ -241,14 +258,22 @@ function Dashboard() {
               Préférences
             </p>
 
-            <span className="flex cursor-not-allowed items-center gap-3 rounded-xl px-4 py-3 text-sm text-gray-400">
+            <Link
+              to="/settings"
+              onClick={closeNavigation}
+              className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition ${
+                location.pathname === "/settings"
+                  ? "bg-[#e9f2ec] font-medium text-[#174b35]"
+                  : "text-gray-500 hover:bg-gray-50 hover:text-[#174b35]"
+              }`}
+            >
               <Settings size={19} />
               Paramètres
-            </span>
+            </Link>
 
             <Link
               to="/login"
-              onClick={() => setMenuOpen(false)}
+              onClick={closeNavigation}
               className="mt-2 flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-red-500 hover:bg-red-50"
             >
               <LogOut size={19} />
@@ -270,7 +295,7 @@ function Dashboard() {
 
           <Link
             to="/assistant"
-            onClick={() => setMenuOpen(false)}
+            onClick={closeNavigation}
             className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-white transition hover:text-[#b8dec5]"
           >
             Découvrir l'assistant <ArrowRight size={15} />
@@ -312,7 +337,7 @@ function Dashboard() {
           </div>
 
           <div className="flex items-center gap-3 sm:gap-5">
-            {/* RECHERCHE FONCTIONNELLE */}
+            {/* RECHERCHE */}
             <div className="relative hidden md:block">
               <div className="flex w-64 items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5 transition focus-within:border-[#3b9463] focus-within:ring-2 focus-within:ring-[#3b9463]/10 lg:w-72">
                 <Search size={18} className="shrink-0 text-gray-400" />
@@ -348,7 +373,6 @@ function Dashboard() {
                 )}
               </div>
 
-              {/* LISTE DES RÉSULTATS */}
               {searchOpen && search.trim().length > 0 && (
                 <>
                   <button
@@ -374,7 +398,7 @@ function Dashboard() {
                             <Link
                               key={item.path}
                               to={item.path}
-                              onClick={closeSearch}
+                              onClick={closeNavigation}
                               className="flex items-center gap-3 rounded-xl p-3 transition hover:bg-[#f5f8f5]"
                             >
                               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e9f2ec] text-[#246b45]">
@@ -548,9 +572,20 @@ function Dashboard() {
                 Rendez-vous
               </span>
 
-              <h3 className="mt-1 text-2xl font-bold text-[#183b2b]">01</h3>
+              <h3 className="mt-1 text-2xl font-bold text-[#183b2b]">
+                {String(appointmentCount).padStart(2, "0")}
+              </h3>
 
-              <p className="mt-3 text-xs text-gray-400">Rendez-vous à venir</p>
+              <p className="mt-3 text-xs text-gray-400">
+                Demandes enregistrées
+              </p>
+
+              <Link
+                to="/appointments"
+                className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#246b45] hover:gap-2"
+              >
+                Gérer mes rendez-vous <ArrowRight size={14} />
+              </Link>
             </div>
           </section>
 
@@ -577,7 +612,6 @@ function Dashboard() {
                 </span>
               </div>
 
-              {/* PROGRESSION DU PARCOURS */}
               <div className="mt-7">
                 <div className="mb-2 flex items-center justify-between text-sm">
                   <span className="font-medium text-gray-600">
@@ -592,9 +626,7 @@ function Dashboard() {
                 </div>
               </div>
 
-              {/* ÉTAPES DU PARCOURS */}
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                {/* ÉTAPE 1 */}
                 <div className="rounded-xl bg-[#f5f8f5] p-4">
                   <span className="text-xs font-semibold text-[#42815d]">
                     ÉTAPE 01
@@ -607,10 +639,8 @@ function Dashboard() {
                   <p className="mt-1 text-xs text-gray-400">À compléter</p>
                 </div>
 
-                {/* ÉTAPE 2 : DIAGNOSTIC DYNAMIQUE */}
                 <Link
                   to="/diagnostic"
-                  onClick={() => setMenuOpen(false)}
                   className={`block rounded-xl border p-4 transition hover:shadow-sm ${
                     diagnosticCompleted
                       ? "border-green-200 bg-green-50 hover:bg-green-100"
@@ -644,7 +674,6 @@ function Dashboard() {
                   </span>
                 </Link>
 
-                {/* ÉTAPE 3 */}
                 <div className="rounded-xl bg-[#f5f8f5] p-4">
                   <span className="text-xs font-semibold text-[#42815d]">
                     ÉTAPE 03
@@ -658,7 +687,6 @@ function Dashboard() {
                 </div>
               </div>
 
-              {/* LIENS DE PRÉPARATION */}
               <div className="mt-6 flex flex-wrap gap-5">
                 <Link
                   to="/profile"
@@ -702,7 +730,7 @@ function Dashboard() {
 
                 <Link
                   to="/assistant"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={closeNavigation}
                   className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white/20 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/30"
                 >
                   Découvrir l'assistant <ArrowUpRight size={17} />
